@@ -1,7 +1,9 @@
 # System Architecture
 
-State after Phase 12 (admin kudo moderation and author spam alert on top of Phase 11 admin Overview and user directory, Phase 10 notification center, Phase 9 Sunner profiles, Phase 8 hearts, hero badges, rules panel and secret box, Phase 7 Kudos Live board, Phase 6 compose, Phase 5 Homepage and Awards,
-the Phase 4 launch gate and the Phase 3 shell). Items marked **planned (Phase N)** do not exist in code yet. Backend detail lives in [`backend/README.md`](../backend/README.md).
+State after Phase 14 (final integration): all twelve release-one features (F001-F012) are in code, from the Phase 3 shell
+and Phase 4 launch gate to the Phase 13 admin campaign settings; Phase 14 added the checklist E2E, a performance pass
+and the docs. Everything below describes code that exists. Backend detail lives in [`backend/README.md`](../backend/README.md),
+conventions in [`code-standards.md`](code-standards.md), phase status in [`development-roadmap.md`](development-roadmap.md).
 
 ## Components
 
@@ -223,6 +225,11 @@ Removed or abandoned images use mark-then-delete (`pending_delete`) and the manu
 details and error codes in [`backend/README.md`](../backend/README.md). The visible-text length rule is
 shared by Go and Vitest through `backend/internal/kudo/testdata/visible_text_vectors.json`. Tests:
 `e2e/write-kudo.spec.ts`. Dictionary namespace `kudo-compose` (vi and en).
+
+The window code (Tiptap and the form) stays out of the page bundle: `kudo-compose-host.tsx` fetches the chunk when the
+page is idle (`requestIdleCallback`) and mounts the window only once it is loaded, so a click opens it at once. It does
+not use `next/dynamic` and has no Suspense fallback (the fallback's 300 ms reveal throttle made the window open and take
+focus late, the Phase 14 FAB flake). A failed chunk load opens nothing; the next click loads it again.
 
 ## Kudos Live board (F006)
 
@@ -513,12 +520,29 @@ Tests: `e2e/admin-campaign-settings.spec.ts` (fixtures in `e2e/support/campaign-
 `campaign-form-rules.test.ts`, `campaign-local-time.test.ts`; Go `campaign_input_validation_test.go`,
 `campaign_time_parsing_test.go`, `campaign_integration_test.go`, `cmd/api/api_admin_campaigns_integration_test.go`.
 
-## Planned (not yet in code)
+## Performance notes (Phase 14)
 
-| Item | Phase |
-|---|---|
-| Final integration, E2E, docs | 14 |
+EXPLAIN (ANALYZE) of every board, profile, notification and admin read, once on the demo data and once on a scaled set:
+20,000 Sunners, 63,000 kudos, 315,000 hearts (An receives 3,000 kudos). Every read stayed inside the 5 s request deadline
+(`dbx`); no index migration was added. Raw plans and the scale script:
+`plans/261109-1626-saa-2025-website/evidence/p14-performance/`.
 
-No feature routes or screens are planned beyond phase 13.
+| Read (sqlc query) | Demo | Scaled | Note |
+|---|---|---|---|
+| Highlight top 5 (`ListHighlightKudoCards`) | 0.4 ms | about 230-350 ms (232 and 347 in two runs; 273 with filters) | Full aggregate of hearts per kudo. Next step if volume grows: cache the result or keep a stored heart total |
+| Admin review deep page, OFFSET 20,000 (`AdminListKudos`) | 1.1 ms | about 480 ms | OFFSET paging |
+| Admin users page 500, OFFSET 9,980 (`AdminListUsers`) | 1.2 ms | about 460 ms | OFFSET paging; page 1 is 1.9 ms |
+| Admin review text search `%cảm ơn%` (`AdminListKudos`) | 1.4 ms | about 1.5 s (count 0.6 s) | Pattern match, no index; the slowest read |
+| Admin overview, 30 days (`AdminOverviewByUnit`, `AdminOverviewAll`) | 0.2 ms | about 76 ms | |
+| Sidebar own stats (`GetViewerKudoStats`) | 0.1 ms | 36 ms heaviest viewer, 0.2 ms typical | Rewritten in Phase 14, below |
+| Board feed pages, chips, images, notifications page 1, profile lists | under 1 ms | under 1 ms | Keyset and per-user indexes |
+
+**Sidebar fix.** `GetViewerKudoStats` joined `kudo_heart_state`, which made the planner aggregate every kudo and heart
+for every viewer: a typical viewer (3 received kudos) paid 302 ms; An (3,004 kudos) 257 ms (180 ms in the all-queries
+run). The hearts are now summed per received kudo behind an `OFFSET 0` fence through a lateral subquery, as
+`GetProfileKudoCounts` already did: 0.17 ms typical, 67 ms isolated and 36 ms in the all-queries run for An. The
+two forms return the same numbers (evidence section 1e). Dropping `kudos_public_receiver_idx` inside the
+test transaction (section 2) made An's received count 12.7 ms instead of 2.0 ms and left the other reads within noise
+(the fenced stats read for An: 40 ms without, 67 ms with), so the Phase 7 index stays and no migration was added.
 
 Source of truth for phases: `plans/261109-1626-saa-2025-website/plan.md`.

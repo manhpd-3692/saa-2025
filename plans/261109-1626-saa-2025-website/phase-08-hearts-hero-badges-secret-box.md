@@ -165,8 +165,8 @@ Commit `a9f3c68` (pushed to `feat/saa-screens`). Screen tracker rows 30–50 Don
 | 15 | Rules panel checked only at 1440×1024; footer not pinned below that height | Tester | Capture at 1280×800 (desktop minimum) and footer visible or accepted |
 | 16 | Rows 22 and 29 re-check (P7 carry-over 15) not recorded | Tester | Board card re-captured with live heart and hero slots; rows 22 and 29 PASS recorded |
 | 17 | Full-suite, Go and vitest outputs not in `evidence/` | Tester | Outputs saved to `evidence/`; counts match this section |
-| 18 | `read current event: timeout` ERROR (recurring, from countdown spec table lock) | P14 owner | Checked under load in the P14 run; fixed or logged as known |
-| 19 | P3 FAB e2e flake (`app-shell-and-locale.spec.ts:55`) | P14 owner | Passes in three consecutive full runs without retry |
+| 18 | `read current event: timeout` ERROR (recurring, from countdown spec table lock) | P14 owner | **Closed in P14.** Explained: the ERROR comes only from deliberate stall tests; logged as known. Checked under load in the P14 run; fixed or logged as known |
+| 19 | P3 FAB e2e flake (`app-shell-and-locale.spec.ts:55`) | P14 owner | **Closed in P14.** Root cause fixed (lazy compose mount stole focus). Full runs 1–3 green (199, 199, 202) and FAB spec 110/110 over 10 repeats. Passes in three consecutive full runs without retry |
 | 20 | `-race` not run | User / CI | `go test -race` exit 0 on a host with gcc or in CI |
 
 Not on the orchestrator's list, disposition needed: round-1 S3 (campaign read once per layout mount), S4 (`aria-label` on withdraw; `aria-disabled` for own kudo), S6 (seed comment says 22 senders, query yields 21), S7 (no rate limit on heart endpoints); recheck N4 (heart and open handlers covered by the recheck-2 cancellation test, which looks satisfied); recheck N6 (reviewer: nothing to do).

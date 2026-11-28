@@ -1,0 +1,50 @@
+﻿
+> saa-2025@0.1.0 build
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 54ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.4s
+  Running TypeScript ...
+  Finished TypeScript in 2.9s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/18) ...
+  Generating static pages using 11 workers (4/18) 
+  Generating static pages using 11 workers (8/18) 
+  Generating static pages using 11 workers (13/18) 
+✓ Generating static pages using 11 workers (18/18) in 694ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /admin
+├ ƒ /admin/review
+├ ƒ /admin/settings
+├ ƒ /admin/users
+├ ƒ /auth/callback
+├ ƒ /awards
+├ ƒ /community-standards
+├ ƒ /countdown
+├ ƒ /kudos
+├   /kudos/(.)[id]
+│ └ ◐ /kudos/(.)[id]
+├   /kudos/[id]
+│ └ ◐ /kudos/[id]
+├ ƒ /login
+├ ƒ /profile
+└   /profile/[userId]
+  └ ◐ /profile/[userId]
+
+
+ƒ Proxy (Middleware)
+
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+
+exit=0

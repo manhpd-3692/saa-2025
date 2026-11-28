@@ -1,20 +1,18 @@
 { "score": 9.5, "criticalCount": 0, "decision": "SEALED",
   "acceptanceCovered": [
-    "A5 Admin Setting: PASS after fix round 1 (reports/verify-admin-setting.md)",
-    "A6 add new Campaign: PASS after fix round 1 (reports/verify-admin-setting-add-new-campaign.md)",
-    "A7 add Campaign filled: PASS after fix round 1 (reports/verify-admin-setting-add-campaign-filled.md)",
-    "A8 Edit Campaign: PASS after fix round 1 (reports/verify-admin-setting-edit-campaign.md)",
-    "Popup delete campaign: PASS after fix round 1 (reports/verify-admin-popup-delete-campaign.md)",
-    "Action Campaign: PASS after fix round 1 (reports/verify-admin-action-campaign.md)",
-    "date picker: PASS after fix round 1 (reports/verify-admin-date-picker.md)",
-    "pick date: PASS after fix round 1 (reports/verify-admin-pick-date.md)",
-    "Dropdown chon thoi gian: PASS after fix round 1 (reports/verify-admin-dropdown-time-range.md)"
+    "Login: PASS checklist spec e2e/checklist/login.spec.ts (evidence/checklist/login/); real Google OAuth manual",
+    "Homepage SAA: PASS checklist spec (evidence/checklist/homepage-saa/)",
+    "He thong giai: PASS checklist spec (evidence/checklist/he-thong-giai/)",
+    "Countdown Prelaunch: PASS checklist spec (evidence/checklist/countdown-prelaunch/)",
+    "Da ngon ngu: PASS checklist spec (evidence/checklist/da-ngon-ngu/)",
+    "Sun Kudos: PASS checklist spec (evidence/checklist/sun-kudos/)",
+    "Viet Kudos: PASS checklist spec (evidence/checklist/viet-kudos/)",
+    "Like Kudos: PASS checklist spec (evidence/checklist/like-kudos/)"
   ],
-  "regressionChecked": ["gofmt", "go vet", "go test", "go test -tags integration", "tsc", "eslint", "vitest 442", "playwright e2e full suite 161", "next build", "P11 range picker spec"],
+  "regressionChecked": ["gofmt", "go vet", "go test", "go test -tags integration", "tsc", "eslint", "vitest 446", "playwright e2e full suite 202", "next build", "visual 1280 pass 16 pages", "EXPLAIN demo and scaled"],
   "contractStatus": "OK", "refuted": [], "unproven": [], "reachableRegressions": [],
   "findings": [
-    { "severity": "Warning", "category": "Input validation", "location": "backend/internal/campaign/campaign_time_parsing.go:41", "summary": "W1 loose hour format (fixed: strict YYYY-MM-DDTHH:mm)", "disposition": "Accept" },
-    { "severity": "Warning", "category": "Test infrastructure", "location": "e2e/support/campaign-fixtures.ts:1", "summary": "W2/R1 empty-list fixture could lose or wedge campaigns (fixed: snapshot schema in same tx, valid-row restore, drop on failure)", "disposition": "Accept" },
-    { "severity": "Warning", "category": "API contract", "location": "backend/internal/campaign/campaign_handler.go:1", "summary": "W3 wrong-typed fields returned 400 (fixed: 422 field errors, trailing JSON 400)", "disposition": "Accept" },
-    { "severity": "Suggestion", "category": "Spec", "location": "plans/261109-1626-saa-2025-website/spec/admin-campaign-settings/technical-spec.md:1", "summary": "S1 amend 422 body shape to shared envelope", "disposition": "Defer" }
+    { "severity": "Warning", "category": "Performance", "location": "src/features/kudo-compose/kudo-compose-host.tsx:1", "summary": "W1 compose chunk prefetched on every page (fixed: prefetch on intent, 146.4 KiB gzip)", "disposition": "Accept" },
+    { "severity": "Warning", "category": "Reliability", "location": "src/features/kudo-compose/compose-window-opener.ts:1", "summary": "W2 silent chunk-load failure and lost editKudo; W3 focus target replaced (fixed with alert + Retry, first opener kept); recheck warning requested ref reset (fixed)", "disposition": "Accept" },
+    { "severity": "Suggestion", "category": "Performance", "location": "backend/db/queries/kudo_read.sql:1", "summary": "Highlight full heart aggregate ~230-350 ms at 63k kudos; cache or stored total if volume grows", "disposition": "Defer" }
   ] }

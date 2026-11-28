@@ -152,23 +152,23 @@ Commit `2f44032` (pushed to `origin/feat/saa-screens`). Screen tracker rows 22�
 
 | # | Item | Owner | Done when |
 |---|------|-------|-----------|
-| 1 | FR-403 first-paint errors for Highlight, Spotlight and sidebar are unverified. Server-side reads, so browser route aborts do not reach them | P14 owner | A Go-side fault (dev-only or test seam) shows error and Retry in the browser; row 22 FR-403 PASS |
-| 2 | Highlight keeps the full heart aggregate (RISK-02): 37.7 ms at 20k kudos and 100k hearts | P14 owner | Measured at target scale; server cache added only if over budget |
+| 1 | FR-403 first-paint errors for Highlight, Spotlight and sidebar are unverified. Server-side reads, so browser route aborts do not reach them | P14 owner | **Open at P14.** First-paint fault hook not built. A Go-side fault (dev-only or test seam) shows error and Retry in the browser; row 22 FR-403 PASS |
+| 2 | Highlight keeps the full heart aggregate (RISK-02): 37.7 ms at 20k kudos and 100k hearts | P14 owner | **Closed in P14.** Measured at 63k kudos and 315k hearts: about 230–350 ms, inside the 5 s deadline; no cache added. Measured at target scale; server cache added only if over budget |
 | 3 | Selected hashtag chip is 56 px, Figma closed control 48 px | Designer | Designer accepts 56 px in `clarifications.md`, or chip set to 48 px |
 | 4 | Figma typo "High-perorming" | Designer | Figma corrected, or decision logged in `clarifications.md` |
 | 5 | Spec D008: pencil placement is title row, not beside Đóng | Main agent (spec owner) | `spec/kudos-live-board-and-kudo-detail` updated to the title-row placement |
-| 6 | S-A: `kudos_public_receiver_idx` gives no measured gain; gift-list index chosen only with `seqscan off` | P14 owner | Index dropped, or kept on a measured win; gift query re-checked without `seqscan off` at scale |
-| 7 | S-B: kudo 404 loses the banner and contentinfo landmarks (`MinimalChrome` renders inside the shell `<main>`) | P14 owner | Shell `<main>` skipped when the page is minimal, or the gap accepted in writing |
-| 8 | S-C: seed HTTP client follows redirects and forwards `apikey` cross-host | P14 owner | `CheckRedirect` set to `http.ErrUseLastResponse` on the service-key client |
-| 9 | S-D: seed needs `SUPABASE_SERVICE_KEY` even for a DB-only reseed | P14 owner | Key check moved to the image step, or behaviour documented as accepted |
-| 10 | S-E: the `OFFSET 0` fence is a planner trick; a refactor silently costs ~40 ms at 20k kudos | P14 owner | Risk row kept (above); EXPLAIN re-run in the P14 run |
-| 11 | S1: feed can stall after a silent focus refresh (`busy` flag shared with paging) | P14 owner | Separate busy flags for refresh and paging, with a test for a silent refresh |
-| 12 | S3: `next.config.ts` `new URL(NEXT_PUBLIC_SUPABASE_URL)` throws on a malformed value | P14 owner | Guarded with a clear error, or dropped if unused |
-| 13 | S4: Figma-derived seed display names could be real staff | P14 owner | Names confirmed as invented, or swapped |
-| 14 | S7: roadmap and changelog not updated for P7 | P14 owner | `docs/development-roadmap.md` and `docs/project-changelog.md` updated for P7 |
+| 6 | S-A: `kudos_public_receiver_idx` gives no measured gain; gift-list index chosen only with `seqscan off` | P14 owner | **Open at P14.** Index kept on a measured win (An received count 12.7 ms without, 2.0 ms with); gift-list re-check not recorded. Index dropped, or kept on a measured win; gift query re-checked without `seqscan off` at scale |
+| 7 | S-B: kudo 404 loses the banner and contentinfo landmarks (`MinimalChrome` renders inside the shell `<main>`) | P14 owner | **Open at P14.** Landmark gap not fixed. Shell `<main>` skipped when the page is minimal, or the gap accepted in writing |
+| 8 | S-C: seed HTTP client follows redirects and forwards `apikey` cross-host | P14 owner | **Closed in P14.** Redirects are not followed; `main_test.go` proves the target is never hit. `CheckRedirect` set to `http.ErrUseLastResponse` on the service-key client |
+| 9 | S-D: seed needs `SUPABASE_SERVICE_KEY` even for a DB-only reseed | P14 owner | **Closed in P14 (accepted).** Behaviour accepted; see P14 deviation 3. Key check moved to the image step, or behaviour documented as accepted |
+| 10 | S-E: the `OFFSET 0` fence is a planner trick; a refactor silently costs ~40 ms at 20k kudos | P14 owner | **Closed in P14.** EXPLAIN re-run in `evidence/p14-performance/`; risk row kept (above) |
+| 11 | S1: feed can stall after a silent focus refresh (`busy` flag shared with paging) | P14 owner | **Closed in P14.** Already fixed in code. Separate busy flags for refresh and paging, with a test for a silent refresh |
+| 12 | S3: `next.config.ts` `new URL(NEXT_PUBLIC_SUPABASE_URL)` throws on a malformed value | P14 owner | **Closed in P14.** Already fixed in code. Guarded with a clear error, or dropped if unused |
+| 13 | S4: Figma-derived seed display names could be real staff | P14 owner | **Open at P14.** Confirmation not recorded. Names confirmed as invented, or swapped |
+| 14 | S7: roadmap and changelog not updated for P7 | P14 owner | **Closed in P14.** Roadmap row 7 and the changelog "Phase 7" entry are present. `docs/development-roadmap.md` and `docs/project-changelog.md` updated for P7 |
 | 15 | Heart button, hero badge and secret-box slots are placeholders | P8 owner | Closed in P8 (`a9f3c68`): `HeartSlot`, `HeroBadgeSlot` and the sidebar box slot are filled. Rows 22 and 29 re-check is open in P8 carry-over 16 |
 | 16 | Spam overlay host for the sender is not built | P12 owner | **Closed in P12 (a0d30a9):** overlay host on the sender's spam kudo, page and modal; P12 e2e test 6 and test 8 cover it |
-| 17 | Signed image URLs expire after 1 h. Card-level single re-read is in place, but a page open for over an hour still shows expired links after the retry | P14 owner | Long-open page check passes, or page-level re-sign added |
+| 17 | Signed image URLs expire after 1 h. Card-level single re-read is in place, but a page open for over an hour still shows expired links after the retry | P14 owner | **Open at P14.** Long-open page check not run. Long-open page check passes, or page-level re-sign added |
 
 **Open questions**
 - Rows 26 and 27 (fix rounds): the reports show a fix round on the shared "Gửi KUDO" prefill, but the tracker and this section count 0. Count as 1, or keep 0 with the note?

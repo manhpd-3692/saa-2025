@@ -145,12 +145,12 @@ Commit `a0d30a9` (`feat(moderation): admin kudo moderation and spam alert`, push
 |---|------|-------|-----------|
 | 1 | Heart sort and Export (D008) | User | Decision logged; column and export added, or accepted in writing |
 | 2 | Vietnamese copy sign-off (D014): overlay, menu items, messages, and the English terms in deviation 8 | User (copy owner) | Wording approved or updated in `src/i18n/dictionaries/vi/moderation.json` |
-| 3 | Live photo avatars not seeded; initials accepted, e2e proves the photo path | P14 owner | Photos seeded, or initials accepted in writing; e2e photo case kept |
-| 4 | Board re-appearance after Public checked via the feed API, not the UI (FR-304) | P14 owner | UI check on the board in the P14 run; evidence under `evidence/` |
-| 5 | R2: Escape on a header popover trigger closes the alert first (low) | P14 owner | Fixed, or accepted in writing |
+| 3 | Live photo avatars not seeded; initials accepted, e2e proves the photo path | P14 owner | **Open at P14.** Initials only; photo case not seeded. Photos seeded, or initials accepted in writing; e2e photo case kept |
+| 4 | Board re-appearance after Public checked via the feed API, not the UI (FR-304) | P14 owner | **Closed in P14.** Board UI after Public checked in the P14 checklist run. UI check on the board in the P14 run; evidence under `evidence/` |
+| 5 | R2: Escape on a header popover trigger closes the alert first (low) | P14 owner | **Open at P14.** Not fixed. Fixed, or accepted in writing |
 | 6 | Reviewer suggestions open: S1 count and list not one snapshot; S2 duplicated search expression (add integration case); S3 SQL and excerpt highlight may differ (cosmetic); S4 card stays focusable (partly closed by R3); S5 seed notice missing for Public kudo `d2000004`; S6 kudos layout comment over 120 characters | Implementer (P12) | Each fixed or accepted in writing |
 | 7 | Go, vitest 431, full suite 149/149 and moderation 10/10 outputs not saved under `evidence/`; saved logs show 9 and 8 | Tester | Outputs saved on `a0d30a9`; counts match this section |
-| 8 | `saa_api` SASL auth errors in `logs/api.log` on 2026-11-28 22:52 (`load profile role`, SQLSTATE 28P01), likely from a DB reset before the dev-db-role re-run | P14 owner | dev-db-role re-run; a fresh log has no SASL errors |
+| 8 | `saa_api` SASL auth errors in `logs/api.log` on 2026-11-28 22:52 (`load profile role`, SQLSTATE 28P01), likely from a DB reset before the dev-db-role re-run | P14 owner | **Closed in P14.** No SASL errors in the log since 2026-11-28 22:53. dev-db-role re-run; a fresh log has no SASL errors |
 | 9 | Spec E11 excerpt length "about 120" conflicts with the Figma frame (240) | Spec owner (user) | Spec E11 updated to match the frame, or the deviation accepted in writing |
 
 Environment note: `next dev` may serve stale server code after edits when no browser page is open. Restart the dev server before any re-verify.

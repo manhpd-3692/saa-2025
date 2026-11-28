@@ -136,8 +136,8 @@ Commit `8073e25` (pushed to `feat/saa-screens`, origin ref confirmed). Screen tr
 | 6 | Sr-only line verified in code only; needs unopened = 0 to show live | Tester | DOM check recorded in `evidence/` with unopened = 0 (reseed or a zero-box account) |
 | 7 | README profile endpoints section missing | Doc-writer | README lists `/api/v1/users/{id}/profile` and `/kudos` |
 | 8 | Changelog and roadmap entries for P9 | Doc-writer | Entries added per `documentation-management.md` |
-| 9 | E2E write-kudo specs leave "E2E …" kudos in the `live` seed; they show on teammate lists | P14 owner | Specs clean up, or a separate seed is used; teammate lists free of E2E rows |
-| 10 | `e2e/sunner-profiles.spec.ts` is 325 lines (rule: under 200) | P14 owner | Helpers moved to `e2e/support`; each file under 200 lines |
-| 11 | Index sufficiency (tech-spec 5.3) and count cost (RISK-03) not measured | P14 owner | Measured in the P14 run |
+| 9 | E2E write-kudo specs leave "E2E …" kudos in the `live` seed; they show on teammate lists | P14 owner | **Open at P14.** Write-kudo specs still leave E2E kudos. Specs clean up, or a separate seed is used; teammate lists free of E2E rows |
+| 10 | `e2e/sunner-profiles.spec.ts` is 325 lines (rule: under 200) | P14 owner | **Closed in P14.** Split into `sunner-profiles.spec.ts` and `sunner-profiles-teammate.spec.ts`; helpers in `e2e/support/profile-fixtures.ts`. Helpers moved to `e2e/support`; each file under 200 lines |
+| 11 | Index sufficiency (tech-spec 5.3) and count cost (RISK-03) not measured | P14 owner | **Closed in P14.** Measured in `evidence/p14-performance/`; no index added. Measured in the P14 run |
 | 12 | `-race` not run | User / CI | `go test -race` exit 0 on a host with gcc or in CI |
 | 13 | Go, vitest and full-suite outputs not in `evidence/` | Tester | Outputs saved; counts match this section |

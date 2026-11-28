@@ -1,7 +1,7 @@
 ---
 title: "SAA 2025 website — Next.js 16 frontend + Go API + Supabase"
 description: "Build all 12 release-one features (F001–F012) on the decided Next.js/Go/Supabase stack, proving the risky contracts first."
-status: in-progress
+status: complete
 priority: P1
 effort: 132h
 branch: main
@@ -41,7 +41,7 @@ box idempotency and moderation versioning on real code → feature phases in the
 | 11 | [Admin overview and users](./phase-11-admin-overview-and-users.md) | Complete (7e263ad; carry-overs open) |
 | 12 | [Admin kudo moderation](./phase-12-admin-kudo-moderation.md) | Complete (a0d30a9; carry-overs open) |
 | 13 | [Admin campaign settings](./phase-13-admin-campaign-settings.md) | Complete (ef72dbf; carry-overs open) |
-| 14 | [Final integration, E2E and docs](./phase-14-final-integration-e2e-docs.md) | Pending |
+| 14 | [Final integration, E2E and docs](./phase-14-final-integration-e2e-docs.md) | Complete (08415a1; manual sign-off and carry-overs open) |
 
 ## Features, checklist categories, parallel lanes
 

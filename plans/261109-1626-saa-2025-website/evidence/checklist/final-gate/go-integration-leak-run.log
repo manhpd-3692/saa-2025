@@ -1,0 +1,20 @@
+ok  	github.com/manhpd-3692/saa-2025/backend/cmd/api	4.424s
+?   	github.com/manhpd-3692/saa-2025/backend/cmd/purge-uploads	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/cmd/seed	0.033s
+?   	github.com/manhpd-3692/saa-2025/backend/db/seeds	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/admin	1.620s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/auth	2.361s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/campaign	0.570s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/config	0.017s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/db	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/dbx	0.756s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/events	0.018s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/gamification	5.125s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/httpx	0.024s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/kudo	6.648s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/moderation	4.635s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/notification	3.442s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/profile	0.833s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/testkit	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/upload	1.054s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/user	[no test files]

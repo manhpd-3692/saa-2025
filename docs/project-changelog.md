@@ -4,6 +4,35 @@ What each delivered phase changed, newest first. Phase scope and status live in
 [`plans/261109-1626-saa-2025-website/plan.md`](../plans/261109-1626-saa-2025-website/plan.md);
 current structure in [`system-architecture.md`](system-architecture.md).
 
+## Phase 14: final integration, checklist E2E and docs (commit `08415a1`, 2026-11-29)
+
+- Added: course checklist E2E, one spec per category under `e2e/checklist/` (Login, Homepage SAA, Hệ thống giải,
+  Countdown Prelaunch, Đa ngôn ngữ, Sun* Kudos, Viết Kudos, Like Kudos): 38 tests, each step saves a screenshot to
+  `plans/261109-1626-saa-2025-website/evidence/checklist/<category>/` through `e2e/support/checklist-evidence.ts`.
+  A 1280 px visual pass of 16 screens is stored in `evidence/checklist/visual-1280/`.
+- Changed: `e2e/sunner-profiles.spec.ts` split in two (teammate, anonymity, signed-out and admin views moved to
+  `sunner-profiles-teammate.spec.ts`); the shared helpers moved to `e2e/support/profile-fixtures.ts`.
+- Final gate (logs in `evidence/checklist/final-gate/`): Playwright 199/199 in 11.1 min, Vitest 442 tests in 39 files,
+  Go unit and `-tags integration` suites green. `go test -race` could not run: it needs cgo (gcc), absent in WSL.
+- Changed (performance): `GetViewerKudoStats` (board sidebar, `db/queries/kudo_read.sql`) sums hearts per received
+  kudo behind an `OFFSET 0` fence instead of aggregating every kudo and heart. EXPLAIN at 63,000 kudos / 315,000
+  hearts: a typical viewer (3 kudos) 302 ms to 0.17 ms; the heaviest viewer (3,004 kudos) 257 ms to 67 ms in the
+  isolated run, 180 ms to 36 ms in the all-queries run. No new migration: the other reads stayed inside the 5 s
+  deadline (see Performance notes in `system-architecture.md`).
+- Fixed (layout, R17): `/kudos` keeps its 1152 px column with at least 64 px sides, so a 1280 px window shows it
+  whole; the admin Overview and Users tables size columns as a share of the table (`designColumnWidth`) instead of
+  fixed pixels, which overflowed sideways in the 1120 px column at 1280 px.
+- Fixed (flake): the FAB "Viết KUDOS" window sometimes opened late and took focus after the click. Cause: the
+  window was a `next/dynamic` import behind a Suspense fallback whose 300 ms reveal throttle delayed it. Now
+  `kudo-compose-host.tsx` fetches the chunk when the page is idle and mounts the window only once loaded (a failed
+  load opens nothing; the next click retries). Checked with 30 repeats (`final-gate/pw-fab-repeat30.log`, 30 passed).
+- Fixed (test hygiene): Go integration tests delete the hashtags they created when no kudo uses them any more
+  (`testkit.DeleteHashtagsAtCleanup`, `deleteOrphanHashtags`), so the write-kudo hashtag list stays as seeded.
+- Fixed (security): the seed's Storage client no longer follows redirects, so the service key never reaches a
+  redirect target (`newStorageClient`, test `TestStoragePutDoesNotFollowRedirects`).
+- Docs: `system-architecture.md` after Phase 14 with Performance notes; new `code-standards.md` and
+  `development-roadmap.md`; `backend/README.md`, `e2e/README.md` and the root `README.md` updated.
+
 ## Phase 13: admin campaign settings, F012 (commit `ef72dbf`, 2026-11-29)
 
 - Added: `/admin/settings`: campaign table (newest start first, `x{n}` tag with hint), Add / Edit form with a

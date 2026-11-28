@@ -30,6 +30,12 @@ login shell so `PATH` is set, e.g.
 `wsl bash -lc 'cd /mnt/c/<repo>/backend && go test ./...'`. For anything with `$VARS`, write a small
 script and run `wsl bash -l /mnt/c/<path>/script.sh` (the outer shell expands `$` otherwise).
 
+Tips for a repo on `/mnt/c`: set `GOFLAGS=-buildvcs=false` for builds from WSL (Go would otherwise stamp the
+build with git state from the Windows checkout). WSL git and Windows git both rewrite `.git/index`; used
+alternately they can leave a stale `.git/index.lock`, which blocks the next git command until it is removed
+(check that no git process runs first). `go test -race` needs cgo (a C compiler, gcc), which the reference WSL
+image does not have: it stops with `-race requires cgo`.
+
 The WSL distro stops when idle, and Docker restarts the Supabase containers on the next `wsl`
 call (restart policy `unless-stopped`). Wait for health before running tests:
 `curl -fsS http://127.0.0.1:54321/auth/v1/health`.
@@ -65,7 +71,9 @@ All commands from the repo root unless noted.
    14 days: three Live board feed pages, a clear Highlight top 5, ten gift recipients) and
    stores 16 demo kudo images (a Figma-cropped team photo, `db/seeds/kudo-images/`) at fixed
    opaque keys through the Storage API, so it also needs `SUPABASE_URL` and
-   `SUPABASE_SERVICE_KEY`. It refuses a non-loopback database or Storage host.
+   `SUPABASE_SERVICE_KEY`. It refuses a non-loopback database or Storage host, and its Storage client never
+   follows a redirect (the request carries the service key; a 3xx is reported as a failed upload,
+   `TestStoragePutDoesNotFollowRedirects`).
 
 ## Run and verify
 
@@ -79,6 +87,9 @@ sqlc generate                            # after changing db/queries or migratio
 
 Integration tests use `DATABASE_URL` (as `saa_api`) and `LOCAL_OWNER_DATABASE_URL` (fixtures,
 grant checks). `testkit.TruncateBusinessTables` wipes local business data — re-seed afterwards.
+The suite also deletes the hashtags its tests create once no kudo uses them (`testkit.DeleteHashtagsAtCleanup`
+and the Sunner cleanup), so the compose hashtag list stays as seeded. It still clears the active x2 heart
+campaign, so **reseed `live` after every integration run** (`SEED_SCENARIO=live go run ./cmd/seed`).
 
 ## Request pipeline (F002 § 4.4, Codex R06, N09)
 
@@ -187,6 +198,13 @@ Go-signed image URLs.
 `nextCursor` is opaque (base64url of the last row's `created_at|id`): pass it back unchanged. Migration
 `20261128070000_kudo_board_read_indexes` adds partial indexes for public kudos per receiver and for the
 latest opened secret box per user.
+
+The sidebar stats come from `GetViewerKudoStats` (`db/queries/kudo_read.sql`): the caller's own public kudos
+received and sent, and the weighted hearts on the kudos received, summed per received kudo behind an
+`OFFSET 0` fence (a plain join aggregated every kudo and heart for every viewer). Phase 14 EXPLAIN at
+63,000 kudos / 315,000 hearts: typical viewer (3 kudos) 302 ms to 0.17 ms; heaviest viewer (3,004 kudos)
+257 ms to 67 ms isolated, 180 ms to 36 ms in the all-queries run. Raw plans:
+`plans/261109-1626-saa-2025-website/evidence/p14-performance/`.
 
 ## Gamification endpoints (F008, `wire_gamification.go`, `wire_gamification_reads.go`)
 

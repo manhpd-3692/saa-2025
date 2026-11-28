@@ -121,8 +121,8 @@ Commit `01b620e` (pushed). Screen tracker rows 1–8 Done (PASS). Round 1 closed
 | 3 | F001 SC-004 countdown part | P4 implementer | Countdown part of SC-004 passes in P4 |
 | 4 | Copy: VN/EN 403, 404 and Login error strings; 403 text currently equals 404 text | User (product copy) | Approved copy in `errors` and `auth` dictionaries; 403 message differs from 404 |
 | 5 | Windows→WSL relay stalls `/me` about 30 s (environment) | User | `.wslconfig` mirrored networking applied and `wsl -e true` probe stays under 1 s, or stall accepted |
-| 6 | Tab out of avatar menu lands on header logo | P14 integration | Tab from the avatar moves to the next focusable control |
-| 7 | Brand logo upscaled (71×65 source) | User (supply export), P14 (swap in) | Native-size logo file replaces `public/images/brand/saa-logo.png` |
-| 8 | Reviewer suggestions 1–7 (not confirmed against final code) | P14 integration | Each suggestion either applied or closed with a reason |
+| 6 | Tab out of avatar menu lands on header logo | P14 integration | **Closed in P14.** Tab from the avatar already moves to the next focusable control; now asserted by e2e |
+| 7 | Brand logo upscaled (71×65 source) | User (supply export), P14 (swap in) | **Open at P14.** Full-resolution export not supplied. Native-size logo file replaces `public/images/brand/saa-logo.png` |
+| 8 | Reviewer suggestions 1–7 (not confirmed against final code) | P14 integration | **Open at P14.** Not verified against final code. Each suggestion either applied or closed with a reason |
 
 Accepted, closed: 403/404 title ink 4–5 px narrower than reference (font render).

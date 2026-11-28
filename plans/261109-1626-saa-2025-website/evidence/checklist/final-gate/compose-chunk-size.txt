@@ -1,0 +1,4 @@
+﻿initial page chunks: 12; chunks fetched before pointing at the FAB: 0
+/_next/static/chunks/117nxpjjfnwsm.js  raw=9.7 KiB  gzip=3.8 KiB
+/_next/static/chunks/17a0d6u5vh1e-.js  raw=448.6 KiB  gzip=142.6 KiB
+write-kudo window chunks: 2 files, raw 458.4 KiB, gzip 146.4 KiB

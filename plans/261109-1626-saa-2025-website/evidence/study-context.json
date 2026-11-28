@@ -1,8 +1,8 @@
 {
-  "task": "Phase 13: admin campaign settings (F012) - campaign table, add/edit form with date-time picker, delete confirmation, admin-only CRUD",
+  "task": "Phase 14: final integration - eight course-checklist E2E specs, full suites, query performance pass, 1280 px visual pass, docs",
   "mode": "code",
-  "acceptanceCriteria": ["A5 Admin Setting", "A6 add new Campaign", "A7 add Campaign filled", "A8 Edit Campaign", "Popup delete campaign", "Action Campaign", "date picker", "pick date", "Dropdown chon thoi gian"],
-  "touchpoints": ["backend/internal/campaign/", "backend/db/queries/campaigns.sql", "backend/cmd/api/wire_campaign.go", "src/app/admin/settings/", "src/features/campaigns/", "src/features/admin/date-range-calendar.tsx", "src/i18n/", "e2e/admin-campaign-settings.spec.ts", "e2e/support/campaign-fixtures.ts"],
-  "blastRadius": ["F008 campaign lookup and x2 badge", "stored heart weights on edit/delete", "P11 range picker calendar (additive)"],
-  "contracts": ["GET/POST /api/v1/admin/campaigns", "PATCH/DELETE /api/v1/admin/campaigns/{id}", "ADMIN route class", "422 shared envelope error.fields", "Asia/Ho_Chi_Minh wall time to instant", "F008 inclusive start exclusive end"]
+  "acceptanceCriteria": ["Login", "Homepage SAA", "He thong giai", "Countdown Prelaunch", "Da ngon ngu", "Sun Kudos", "Viet Kudos", "Like Kudos"],
+  "touchpoints": ["e2e/checklist/", "e2e/support/", "e2e/sunner-profiles*.spec.ts", "e2e/write-kudo-window-loading.spec.ts", "backend/db/queries/kudo_read.sql", "backend/cmd/seed/seed_kudo_images.go", "backend/internal/testkit/", "src/features/kudo-compose/", "src/app/(shell)/kudos/page.tsx", "src/features/admin/", "README.md", "docs/"],
+  "blastRadius": ["board sidebar stats query", "compose window loading on every shell page", "admin tables layout", "seed Storage client"],
+  "contracts": ["GET /api/v1/kudos/sidebar results unchanged", "all phase SC re-run in full suites", "R17 desktop min width"]
 }

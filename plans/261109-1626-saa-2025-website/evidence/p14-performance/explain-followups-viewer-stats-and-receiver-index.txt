@@ -1,0 +1,345 @@
+Pager usage is off.
+BEGIN
+##### adding the scaled data set #####
+INSERT 0 20000
+INSERT 0 20000
+SELECT 20000
+SELECT 10
+INSERT 0 60000
+INSERT 0 3000
+SELECT 63000
+INSERT 0 63000
+INSERT 0 314990
+INSERT 0 126000
+INSERT 0 20000
+INSERT 0 20000
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+typical viewer receives 3 kudos
+PREPARE
+PREPARE
+=== (1a) GetViewerKudoStats shipped, An ===
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=25991.94..25991.95 rows=1 width=16) (actual time=257.245..257.252 rows=1 loops=1)
+   InitPlan 1
+     ->  Aggregate  (cost=3534.58..3534.59 rows=1 width=8) (actual time=5.493..5.495 rows=1 loops=1)
+           ->  Bitmap Heap Scan on kudos  (cost=135.00..3527.29 rows=2914 width=0) (actual time=4.066..5.383 rows=3004 loops=1)
+                 Recheck Cond: ((receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid) AND (status = 'public'::kudo_status))
+                 Heap Blocks: exact=1847
+                 ->  Bitmap Index Scan on kudos_public_receiver_idx  (cost=0.00..134.27 rows=2914 width=0) (actual time=3.883..3.884 rows=6004 loops=1)
+                       Index Cond: (receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+   InitPlan 2
+     ->  Aggregate  (cost=12.19..12.20 rows=1 width=8) (actual time=0.054..0.055 rows=1 loops=1)
+           ->  Index Scan using kudos_sender_created_idx on kudos kudos_1  (cost=0.41..12.18 rows=3 width=0) (actual time=0.039..0.052 rows=13 loops=1)
+                 Index Cond: (sender_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+                 Filter: (status = 'public'::kudo_status)
+                 Rows Removed by Filter: 1
+   InitPlan 3
+     ->  Aggregate  (cost=22445.14..22445.15 rows=1 width=32) (actual time=251.688..251.692 rows=1 loops=1)
+           ->  Hash Join  (cost=21010.86..22437.86 rows=2914 width=8) (actual time=237.891..251.530 rows=3004 loops=1)
+                 Hash Cond: (k_1.id = k.id)
+                 ->  HashAggregate  (cost=17447.15..18077.86 rows=63071 width=24) (actual time=235.945..244.456 rows=63071 loops=1)
+                       Group Key: k_1.id
+                       Batches: 1  Memory Usage: 7185kB
+                       ->  Hash Right Join  (cost=4730.10..15871.26 rows=315177 width=20) (actual time=19.272..156.014 rows=315199 loops=1)
+                             Hash Cond: (h.kudo_id = k_1.id)
+                             ->  Seq Scan on hearts h  (cost=0.00..10313.77 rows=315177 width=20) (actual time=0.027..32.830 rows=315177 loops=1)
+                             ->  Hash  (cost=3941.71..3941.71 rows=63071 width=16) (actual time=19.206..19.207 rows=63071 loops=1)
+                                   Buckets: 65536  Batches: 1  Memory Usage: 3469kB
+                                   ->  Seq Scan on kudos k_1  (cost=0.00..3941.71 rows=63071 width=16) (actual time=0.022..11.878 rows=63071 loops=1)
+                 ->  Hash  (cost=3527.29..3527.29 rows=2914 width=16) (actual time=1.928..1.928 rows=3004 loops=1)
+                       Buckets: 4096  Batches: 1  Memory Usage: 173kB
+                       ->  Bitmap Heap Scan on kudos k  (cost=135.00..3527.29 rows=2914 width=16) (actual time=0.436..1.680 rows=3004 loops=1)
+                             Recheck Cond: ((receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid) AND (status = 'public'::kudo_status))
+                             Heap Blocks: exact=1847
+                             ->  Bitmap Index Scan on kudos_public_receiver_idx  (cost=0.00..134.27 rows=2914 width=0) (actual time=0.161..0.162 rows=6004 loops=1)
+                                   Index Cond: (receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+ Planning Time: 0.568 ms
+ Execution Time: 257.696 ms
+(36 rows)
+
+=== (1b) GetViewerKudoStats fenced, An ===
+                                                                              QUERY PLAN                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=102230.52..102230.53 rows=1 width=16) (actual time=67.409..67.415 rows=1 loops=1)
+   InitPlan 1
+     ->  Aggregate  (cost=3534.58..3534.59 rows=1 width=8) (actual time=1.999..2.001 rows=1 loops=1)
+           ->  Bitmap Heap Scan on kudos  (cost=135.00..3527.29 rows=2914 width=0) (actual time=0.351..1.894 rows=3004 loops=1)
+                 Recheck Cond: ((receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid) AND (status = 'public'::kudo_status))
+                 Heap Blocks: exact=1847
+                 ->  Bitmap Index Scan on kudos_public_receiver_idx  (cost=0.00..134.27 rows=2914 width=0) (actual time=0.179..0.179 rows=6004 loops=1)
+                       Index Cond: (receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+   InitPlan 2
+     ->  Aggregate  (cost=12.19..12.20 rows=1 width=8) (actual time=0.023..0.024 rows=1 loops=1)
+           ->  Index Scan using kudos_sender_created_idx on kudos kudos_1  (cost=0.41..12.18 rows=3 width=0) (actual time=0.015..0.021 rows=13 loops=1)
+                 Index Cond: (sender_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+                 Filter: (status = 'public'::kudo_status)
+                 Rows Removed by Filter: 1
+   InitPlan 3
+     ->  Aggregate  (cost=98683.72..98683.73 rows=1 width=32) (actual time=65.378..65.380 rows=1 loops=1)
+           ->  Nested Loop  (cost=139.87..98676.44 rows=2914 width=8) (actual time=0.489..65.070 rows=3004 loops=1)
+                 ->  Bitmap Heap Scan on kudos k  (cost=135.00..3527.29 rows=2914 width=16) (actual time=0.370..2.483 rows=3004 loops=1)
+                       Recheck Cond: ((receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid) AND (status = 'public'::kudo_status))
+                       Heap Blocks: exact=1847
+                       ->  Bitmap Index Scan on kudos_public_receiver_idx  (cost=0.00..134.27 rows=2914 width=0) (actual time=0.185..0.185 rows=6004 loops=1)
+                             Index Cond: (receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+                 ->  Subquery Scan on v  (cost=4.88..32.64 rows=1 width=8) (actual time=0.020..0.021 rows=1 loops=3004)
+                       ->  GroupAggregate  (cost=4.88..32.63 rows=1 width=24) (actual time=0.020..0.020 rows=1 loops=3004)
+                             ->  Nested Loop Left Join  (cost=4.88..32.61 rows=5 width=20) (actual time=0.012..0.020 rows=5 loops=3004)
+                                   ->  Index Only Scan using kudos_pkey on kudos k_1  (cost=0.41..8.43 rows=1 width=16) (actual time=0.002..0.002 rows=1 loops=3004)
+                                         Index Cond: (id = k.id)
+                                         Heap Fetches: 3004
+                                   ->  Bitmap Heap Scan on hearts h  (cost=4.46..24.13 rows=5 width=20) (actual time=0.009..0.016 rows=5 loops=3004)
+                                         Recheck Cond: (kudo_id = k.id)
+                                         Heap Blocks: exact=15005
+                                         ->  Bitmap Index Scan on hearts_kudo_user_key  (cost=0.00..4.46 rows=5 width=0) (actual time=0.007..0.007 rows=5 loops=3004)
+                                               Index Cond: (kudo_id = k.id)
+ Planning Time: 0.276 ms
+ Execution Time: 67.467 ms
+(35 rows)
+
+=== (1c) GetViewerKudoStats shipped, typical viewer ===
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=18918.84..18918.85 rows=1 width=16) (actual time=301.348..301.355 rows=1 loops=1)
+   InitPlan 1
+     ->  Aggregate  (cost=16.22..16.23 rows=1 width=8) (actual time=0.049..0.051 rows=1 loops=1)
+           ->  Bitmap Heap Scan on kudos  (cost=4.44..16.21 rows=3 width=0) (actual time=0.046..0.047 rows=3 loops=1)
+                 Recheck Cond: ((receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid) AND (status = 'public'::kudo_status))
+                 Heap Blocks: exact=1
+                 ->  Bitmap Index Scan on kudos_public_receiver_idx  (cost=0.00..4.44 rows=3 width=0) (actual time=0.041..0.041 rows=3 loops=1)
+                       Index Cond: (receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid)
+   InitPlan 2
+     ->  Aggregate  (cost=12.19..12.20 rows=1 width=8) (actual time=0.022..0.023 rows=1 loops=1)
+           ->  Index Scan using kudos_sender_created_idx on kudos kudos_1  (cost=0.41..12.18 rows=3 width=0) (actual time=0.020..0.021 rows=3 loops=1)
+                 Index Cond: (sender_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid)
+                 Filter: (status = 'public'::kudo_status)
+   InitPlan 3
+     ->  Aggregate  (cost=18890.40..18890.41 rows=1 width=32) (actual time=301.270..301.274 rows=1 loops=1)
+           ->  Hash Join  (cost=17463.40..18890.39 rows=3 width=8) (actual time=298.710..301.262 rows=3 loops=1)
+                 Hash Cond: (k_1.id = k.id)
+                 ->  HashAggregate  (cost=17447.15..18077.86 rows=63071 width=24) (actual time=289.360..297.522 rows=63071 loops=1)
+                       Group Key: k_1.id
+                       Batches: 1  Memory Usage: 7185kB
+                       ->  Hash Right Join  (cost=4730.10..15871.26 rows=315177 width=20) (actual time=28.200..198.414 rows=315199 loops=1)
+                             Hash Cond: (h.kudo_id = k_1.id)
+                             ->  Seq Scan on hearts h  (cost=0.00..10313.77 rows=315177 width=20) (actual time=0.061..40.504 rows=315177 loops=1)
+                             ->  Hash  (cost=3941.71..3941.71 rows=63071 width=16) (actual time=28.099..28.099 rows=63071 loops=1)
+                                   Buckets: 65536  Batches: 1  Memory Usage: 3469kB
+                                   ->  Seq Scan on kudos k_1  (cost=0.00..3941.71 rows=63071 width=16) (actual time=0.005..17.466 rows=63071 loops=1)
+                 ->  Hash  (cost=16.21..16.21 rows=3 width=16) (actual time=0.004..0.005 rows=3 loops=1)
+                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                       ->  Bitmap Heap Scan on kudos k  (cost=4.44..16.21 rows=3 width=16) (actual time=0.002..0.003 rows=3 loops=1)
+                             Recheck Cond: ((receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid) AND (status = 'public'::kudo_status))
+                             Heap Blocks: exact=1
+                             ->  Bitmap Index Scan on kudos_public_receiver_idx  (cost=0.00..4.44 rows=3 width=0) (actual time=0.001..0.002 rows=3 loops=1)
+                                   Index Cond: (receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid)
+ Planning Time: 0.379 ms
+ Execution Time: 302.356 ms
+(35 rows)
+
+=== (1d) GetViewerKudoStats fenced, typical viewer ===
+                                                                            QUERY PLAN                                                                             
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=142.62..142.63 rows=1 width=16) (actual time=0.115..0.117 rows=1 loops=1)
+   InitPlan 1
+     ->  Aggregate  (cost=16.22..16.23 rows=1 width=8) (actual time=0.017..0.018 rows=1 loops=1)
+           ->  Bitmap Heap Scan on kudos  (cost=4.44..16.21 rows=3 width=0) (actual time=0.014..0.015 rows=3 loops=1)
+                 Recheck Cond: ((receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid) AND (status = 'public'::kudo_status))
+                 Heap Blocks: exact=1
+                 ->  Bitmap Index Scan on kudos_public_receiver_idx  (cost=0.00..4.44 rows=3 width=0) (actual time=0.009..0.009 rows=3 loops=1)
+                       Index Cond: (receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid)
+   InitPlan 2
+     ->  Aggregate  (cost=12.19..12.20 rows=1 width=8) (actual time=0.009..0.009 rows=1 loops=1)
+           ->  Index Scan using kudos_sender_created_idx on kudos kudos_1  (cost=0.41..12.18 rows=3 width=0) (actual time=0.008..0.009 rows=3 loops=1)
+                 Index Cond: (sender_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid)
+                 Filter: (status = 'public'::kudo_status)
+   InitPlan 3
+     ->  Aggregate  (cost=114.18..114.19 rows=1 width=32) (actual time=0.086..0.087 rows=1 loops=1)
+           ->  Nested Loop  (cost=9.31..114.17 rows=3 width=8) (actual time=0.035..0.084 rows=3 loops=1)
+                 ->  Bitmap Heap Scan on kudos k  (cost=4.44..16.21 rows=3 width=16) (actual time=0.002..0.003 rows=3 loops=1)
+                       Recheck Cond: ((receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid) AND (status = 'public'::kudo_status))
+                       Heap Blocks: exact=1
+                       ->  Bitmap Index Scan on kudos_public_receiver_idx  (cost=0.00..4.44 rows=3 width=0) (actual time=0.001..0.001 rows=3 loops=1)
+                             Index Cond: (receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid)
+                 ->  Subquery Scan on v  (cost=4.88..32.64 rows=1 width=8) (actual time=0.026..0.027 rows=1 loops=3)
+                       ->  GroupAggregate  (cost=4.88..32.63 rows=1 width=24) (actual time=0.026..0.026 rows=1 loops=3)
+                             ->  Nested Loop Left Join  (cost=4.88..32.61 rows=5 width=20) (actual time=0.019..0.025 rows=5 loops=3)
+                                   ->  Index Only Scan using kudos_pkey on kudos k_1  (cost=0.41..8.43 rows=1 width=16) (actual time=0.005..0.006 rows=1 loops=3)
+                                         Index Cond: (id = k.id)
+                                         Heap Fetches: 3
+                                   ->  Bitmap Heap Scan on hearts h  (cost=4.46..24.13 rows=5 width=20) (actual time=0.012..0.018 rows=5 loops=3)
+                                         Recheck Cond: (kudo_id = k.id)
+                                         Heap Blocks: exact=15
+                                         ->  Bitmap Index Scan on hearts_kudo_user_key  (cost=0.00..4.46 rows=5 width=0) (actual time=0.010..0.010 rows=5 loops=3)
+                                               Index Cond: (kudo_id = k.id)
+ Planning Time: 0.312 ms
+ Execution Time: 0.167 ms
+(34 rows)
+
+=== (1e) same answer from both forms (An, typical) ===
+ kudos_received | kudos_sent | hearts_received 
+----------------+------------+-----------------
+           3004 |         13 |           18010
+(1 row)
+
+ kudos_received | kudos_sent | hearts_received 
+----------------+------------+-----------------
+           3004 |         13 |           18010
+(1 row)
+
+ kudos_received | kudos_sent | hearts_received 
+----------------+------------+-----------------
+              3 |          3 |              18
+(1 row)
+
+ kudos_received | kudos_sent | hearts_received 
+----------------+------------+-----------------
+              3 |          3 |              18
+(1 row)
+
+PREPARE
+PREPARE
+=== (2a) with kudos_public_receiver_idx: received count An / typical, spotlight ===
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=3534.58..3534.59 rows=1 width=8) (actual time=2.004..2.006 rows=1 loops=1)
+   ->  Bitmap Heap Scan on kudos k  (cost=135.00..3527.29 rows=2914 width=0) (actual time=0.448..1.889 rows=3004 loops=1)
+         Recheck Cond: ((receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid) AND (status = 'public'::kudo_status))
+         Heap Blocks: exact=1847
+         ->  Bitmap Index Scan on kudos_public_receiver_idx  (cost=0.00..134.27 rows=2914 width=0) (actual time=0.193..0.194 rows=6004 loops=1)
+               Index Cond: (receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+ Planning Time: 0.083 ms
+ Execution Time: 2.038 ms
+(8 rows)
+
+                                                               QUERY PLAN                                                               
+----------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=16.22..16.23 rows=1 width=8) (actual time=0.020..0.020 rows=1 loops=1)
+   ->  Bitmap Heap Scan on kudos k  (cost=4.44..16.21 rows=3 width=0) (actual time=0.017..0.018 rows=3 loops=1)
+         Recheck Cond: ((receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid) AND (status = 'public'::kudo_status))
+         Heap Blocks: exact=1
+         ->  Bitmap Index Scan on kudos_public_receiver_idx  (cost=0.00..4.44 rows=3 width=0) (actual time=0.010..0.010 rows=3 loops=1)
+               Index Cond: (receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid)
+ Planning Time: 0.179 ms
+ Execution Time: 0.053 ms
+(8 rows)
+
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=6807.10..6807.35 rows=100 width=57) (actual time=69.474..69.492 rows=100 loops=1)
+   ->  Sort  (cost=6807.10..6857.16 rows=20025 width=57) (actual time=69.472..69.481 rows=100 loops=1)
+         Sort Key: ((count(*))::integer) DESC, u.name, u.id
+         Sort Method: top-N heapsort  Memory: 46kB
+         ->  HashAggregate  (cost=5791.44..6041.76 rows=20025 width=57) (actual time=59.364..63.454 rows=19617 loops=1)
+               Group Key: u.id
+               Batches: 1  Memory Usage: 3857kB
+               ->  Hash Join  (cost=1220.56..5482.29 rows=61831 width=53) (actual time=7.264..41.121 rows=61868 loops=1)
+                     Hash Cond: (k.receiver_id = u.id)
+                     ->  Seq Scan on kudos k  (cost=0.00..4099.39 rows=61831 width=16) (actual time=0.015..15.025 rows=61868 loops=1)
+                           Filter: (status = 'public'::kudo_status)
+                           Rows Removed by Filter: 1203
+                     ->  Hash  (cost=970.25..970.25 rows=20025 width=53) (actual time=7.196..7.198 rows=20025 loops=1)
+                           Buckets: 32768  Batches: 1  Memory Usage: 1938kB
+                           ->  Seq Scan on users u  (cost=0.00..970.25 rows=20025 width=53) (actual time=0.014..4.173 rows=20025 loops=1)
+ Planning Time: 0.854 ms
+ Execution Time: 69.741 ms
+(17 rows)
+
+DROP INDEX
+=== (2b) without kudos_public_receiver_idx: received count An / typical, spotlight ===
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=3769.05..3769.06 rows=1 width=8) (actual time=12.637..12.639 rows=1 loops=1)
+   ->  Bitmap Heap Scan on kudos k  (cost=355.44..3761.76 rows=2914 width=0) (actual time=1.232..12.418 rows=3004 loops=1)
+         Recheck Cond: (receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+         Filter: (status = 'public'::kudo_status)
+         Heap Blocks: exact=1847
+         ->  Bitmap Index Scan on kudos_receiver_created_idx  (cost=0.00..354.71 rows=2973 width=0) (actual time=0.939..0.940 rows=6004 loops=1)
+               Index Cond: (receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+ Planning Time: 0.460 ms
+ Execution Time: 12.697 ms
+(9 rows)
+
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=16.22..16.23 rows=1 width=8) (actual time=0.043..0.044 rows=1 loops=1)
+   ->  Bitmap Heap Scan on kudos k  (cost=4.44..16.21 rows=3 width=0) (actual time=0.038..0.039 rows=3 loops=1)
+         Recheck Cond: (receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid)
+         Filter: (status = 'public'::kudo_status)
+         Heap Blocks: exact=1
+         ->  Bitmap Index Scan on kudos_receiver_created_idx  (cost=0.00..4.44 rows=3 width=0) (actual time=0.028..0.028 rows=3 loops=1)
+               Index Cond: (receiver_id = 'e8880b10-9cfb-4c8b-9a9c-12b8887eb9fa'::uuid)
+ Planning Time: 0.163 ms
+ Execution Time: 0.085 ms
+(9 rows)
+
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=6807.10..6807.35 rows=100 width=57) (actual time=57.627..57.640 rows=100 loops=1)
+   ->  Sort  (cost=6807.10..6857.16 rows=20025 width=57) (actual time=57.625..57.632 rows=100 loops=1)
+         Sort Key: ((count(*))::integer) DESC, u.name, u.id
+         Sort Method: top-N heapsort  Memory: 46kB
+         ->  HashAggregate  (cost=5791.44..6041.76 rows=20025 width=57) (actual time=51.692..54.104 rows=19617 loops=1)
+               Group Key: u.id
+               Batches: 1  Memory Usage: 3857kB
+               ->  Hash Join  (cost=1220.56..5482.29 rows=61831 width=53) (actual time=12.121..38.824 rows=61868 loops=1)
+                     Hash Cond: (k.receiver_id = u.id)
+                     ->  Seq Scan on kudos k  (cost=0.00..4099.39 rows=61831 width=16) (actual time=0.015..12.163 rows=61868 loops=1)
+                           Filter: (status = 'public'::kudo_status)
+                           Rows Removed by Filter: 1203
+                     ->  Hash  (cost=970.25..970.25 rows=20025 width=53) (actual time=12.062..12.063 rows=20025 loops=1)
+                           Buckets: 32768  Batches: 1  Memory Usage: 1938kB
+                           ->  Seq Scan on users u  (cost=0.00..970.25 rows=20025 width=53) (actual time=0.007..4.984 rows=20025 loops=1)
+ Planning Time: 0.540 ms
+ Execution Time: 57.813 ms
+(17 rows)
+
+=== (2c) without the index: GetViewerKudoStats fenced, An ===
+                                                                              QUERY PLAN                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=102699.46..102699.48 rows=1 width=16) (actual time=40.437..40.442 rows=1 loops=1)
+   InitPlan 1
+     ->  Aggregate  (cost=3769.05..3769.06 rows=1 width=8) (actual time=2.332..2.334 rows=1 loops=1)
+           ->  Bitmap Heap Scan on kudos  (cost=355.44..3761.76 rows=2914 width=0) (actual time=0.523..2.218 rows=3004 loops=1)
+                 Recheck Cond: (receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+                 Filter: (status = 'public'::kudo_status)
+                 Heap Blocks: exact=1847
+                 ->  Bitmap Index Scan on kudos_receiver_created_idx  (cost=0.00..354.71 rows=2973 width=0) (actual time=0.314..0.315 rows=6004 loops=1)
+                       Index Cond: (receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+   InitPlan 2
+     ->  Aggregate  (cost=12.19..12.20 rows=1 width=8) (actual time=0.028..0.028 rows=1 loops=1)
+           ->  Index Scan using kudos_sender_created_idx on kudos kudos_1  (cost=0.41..12.18 rows=3 width=0) (actual time=0.018..0.025 rows=13 loops=1)
+                 Index Cond: (sender_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+                 Filter: (status = 'public'::kudo_status)
+                 Rows Removed by Filter: 1
+   InitPlan 3
+     ->  Aggregate  (cost=98918.20..98918.21 rows=1 width=32) (actual time=38.069..38.070 rows=1 loops=1)
+           ->  Nested Loop  (cost=360.32..98910.91 rows=2914 width=8) (actual time=0.553..37.775 rows=3004 loops=1)
+                 ->  Bitmap Heap Scan on kudos k  (cost=355.44..3761.76 rows=2914 width=16) (actual time=0.517..2.519 rows=3004 loops=1)
+                       Recheck Cond: (receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+                       Filter: (status = 'public'::kudo_status)
+                       Heap Blocks: exact=1847
+                       ->  Bitmap Index Scan on kudos_receiver_created_idx  (cost=0.00..354.71 rows=2973 width=0) (actual time=0.310..0.311 rows=6004 loops=1)
+                             Index Cond: (receiver_id = 'd0000000-0000-4000-8000-000000000001'::uuid)
+                 ->  Subquery Scan on v  (cost=4.88..32.64 rows=1 width=8) (actual time=0.011..0.011 rows=1 loops=3004)
+                       ->  GroupAggregate  (cost=4.88..32.63 rows=1 width=24) (actual time=0.011..0.011 rows=1 loops=3004)
+                             ->  Nested Loop Left Join  (cost=4.88..32.61 rows=5 width=20) (actual time=0.007..0.011 rows=5 loops=3004)
+                                   ->  Index Only Scan using kudos_pkey on kudos k_1  (cost=0.41..8.43 rows=1 width=16) (actual time=0.002..0.002 rows=1 loops=3004)
+                                         Index Cond: (id = k.id)
+                                         Heap Fetches: 3004
+                                   ->  Bitmap Heap Scan on hearts h  (cost=4.46..24.13 rows=5 width=20) (actual time=0.004..0.007 rows=5 loops=3004)
+                                         Recheck Cond: (kudo_id = k.id)
+                                         Heap Blocks: exact=15005
+                                         ->  Bitmap Index Scan on hearts_kudo_user_key  (cost=0.00..4.46 rows=5 width=0) (actual time=0.003..0.003 rows=5 loops=3004)
+                                               Index Cond: (kudo_id = k.id)
+ Planning Time: 0.406 ms
+ Execution Time: 40.506 ms
+(37 rows)
+
+ROLLBACK
