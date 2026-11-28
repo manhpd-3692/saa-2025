@@ -139,8 +139,12 @@ LIMIT @row_limit::int;
 -- name: GetViewerKudoStats :one
 -- F006 A6 (FR-208, X07): the viewer's own public kudos received and sent (anonymous ones
 -- included: they are the viewer's own) and the weighted hearts on the kudos received.
+-- The hearts are summed per received kudo behind an OFFSET 0 fence, as GetProfileKudoCounts does:
+-- a plain join on kudo_heart_state aggregated every kudo and heart for every viewer (P14 EXPLAIN at
+-- 63k kudos / 315k hearts: 138 ms -> 0.13 ms for a typical viewer, 129 ms -> 27 ms for 3,000 kudos).
 SELECT
   (SELECT count(*) FROM kudos WHERE receiver_id = @viewer_id::uuid AND status = 'public')::int AS kudos_received,
   (SELECT count(*) FROM kudos WHERE sender_id = @viewer_id::uuid AND status = 'public')::int AS kudos_sent,
-  (SELECT coalesce(sum(hs.heart_total), 0) FROM kudos k JOIN kudo_heart_state hs ON hs.kudo_id = k.id
+  (SELECT coalesce(sum(hs.heart_total), 0) FROM kudos k
+    CROSS JOIN LATERAL (SELECT v.heart_total FROM kudo_heart_state v WHERE v.kudo_id = k.id OFFSET 0) hs
     WHERE k.receiver_id = @viewer_id::uuid AND k.status = 'public')::bigint AS hearts_received;

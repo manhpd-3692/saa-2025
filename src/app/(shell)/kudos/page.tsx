@@ -16,11 +16,14 @@ export const instant = false;
  * five sections are read in parallel on the server for the first paint and
  * then live on their own in the browser (filters, scrolling, refocus, Retry),
  * each with its own loading, empty and error state (FR-403).
+ * The board is built on the 1152 px column of the 1440 px frame (feed 680 + 49 + sidebar 423):
+ * the column stays centred with 144 px sides at 1440 px and at least 64 px sides below, so a
+ * 1280 px window shows it whole; the 1440 px key visual art is clipped, not scrolled (R17, P14).
  */
 export default async function KudosBoardPage() {
   const [{ t }, sections] = await Promise.all([getRequestTranslator("kudos-board"), loadBoardSections()]);
   return (
-    <div className="px-36 pb-[120px]">
+    <div className="overflow-x-clip px-[max(4rem,calc((100%_-_72rem)/2))] pb-[120px]">
       <KudosKeyVisual />
       <HighlightCarousel initial={sections.highlight} initialOptions={sections.filterOptions} />
       <SpotlightBoard initial={sections.spotlight} />

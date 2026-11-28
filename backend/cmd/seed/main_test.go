@@ -1,7 +1,11 @@
 package main
 
 import (
+	"context"
+	"net/http"
+	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
 
@@ -41,6 +45,32 @@ func TestLocalStorageRefusesNonLoopbackHosts(t *testing.T) {
 		if _, err := localStorage(tc.url, tc.key); err == nil {
 			t.Errorf("localStorage(%q, %q) accepted", tc.url, tc.key)
 		}
+	}
+}
+
+// A redirect from the Storage API must not carry the service key to its target (P7 S-C):
+// the upload fails on the 3xx and the target is never called.
+func TestStoragePutDoesNotFollowRedirects(t *testing.T) {
+	var targetHits atomic.Int32
+	target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		targetHits.Add(1)
+	}))
+	defer target.Close()
+	origin := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, target.URL+r.URL.Path, http.StatusTemporaryRedirect)
+	}))
+	defer origin.Close()
+
+	storage, err := localStorage(origin.URL, "service-key")
+	if err != nil {
+		t.Fatalf("localStorage: %v", err)
+	}
+	err = storage.put(context.Background(), "kudo-images/x.jpg", "image/jpeg", []byte("x"))
+	if err == nil || !strings.Contains(err.Error(), "307") {
+		t.Fatalf("put through a redirect = %v, want a 307 failure", err)
+	}
+	if n := targetHits.Load(); n != 0 {
+		t.Fatalf("redirect target called %d times; the service key left the Storage host", n)
 	}
 }
 

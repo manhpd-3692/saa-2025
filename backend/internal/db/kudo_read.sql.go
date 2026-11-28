@@ -99,7 +99,8 @@ const getViewerKudoStats = `-- name: GetViewerKudoStats :one
 SELECT
   (SELECT count(*) FROM kudos WHERE receiver_id = $1::uuid AND status = 'public')::int AS kudos_received,
   (SELECT count(*) FROM kudos WHERE sender_id = $1::uuid AND status = 'public')::int AS kudos_sent,
-  (SELECT coalesce(sum(hs.heart_total), 0) FROM kudos k JOIN kudo_heart_state hs ON hs.kudo_id = k.id
+  (SELECT coalesce(sum(hs.heart_total), 0) FROM kudos k
+    CROSS JOIN LATERAL (SELECT v.heart_total FROM kudo_heart_state v WHERE v.kudo_id = k.id OFFSET 0) hs
     WHERE k.receiver_id = $1::uuid AND k.status = 'public')::bigint AS hearts_received
 `
 
@@ -111,6 +112,9 @@ type GetViewerKudoStatsRow struct {
 
 // F006 A6 (FR-208, X07): the viewer's own public kudos received and sent (anonymous ones
 // included: they are the viewer's own) and the weighted hearts on the kudos received.
+// The hearts are summed per received kudo behind an OFFSET 0 fence, as GetProfileKudoCounts does:
+// a plain join on kudo_heart_state aggregated every kudo and heart for every viewer (P14 EXPLAIN at
+// 63k kudos / 315k hearts: 138 ms -> 0.13 ms for a typical viewer, 129 ms -> 27 ms for 3,000 kudos).
 func (q *Queries) GetViewerKudoStats(ctx context.Context, viewerID uuid.UUID) (GetViewerKudoStatsRow, error) {
 	row := q.db.QueryRow(ctx, getViewerKudoStats, viewerID)
 	var i GetViewerKudoStatsRow

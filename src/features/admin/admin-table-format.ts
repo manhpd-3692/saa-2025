@@ -4,6 +4,13 @@ import { REPORT_TIME_ZONE } from "./report-dates";
 /** D010: the ID column shows the first 8 characters of the user id. */
 export const shortUserId = (id: string) => id.slice(0, 8);
 
+/**
+ * A Figma column width (px of the 1280 px table in the 1440 px frames) as a share of the table, so
+ * the table fills the content column at any desktop width: exact at 1440 px, and no sideways
+ * overflow in the 1120 px column of a 1280 px window (R17, P14 visual pass).
+ */
+export const designColumnWidth = (px: number) => `${(px / 1280) * 100}%`;
+
 const LOGIN_PARTS = new Intl.DateTimeFormat("en-US", {
   timeZone: REPORT_TIME_ZONE,
   day: "2-digit",

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getRequestTranslator } from "@/i18n/get-request-translator";
 import type { DirectoryUser } from "./admin-reports-api";
-import { formatBadgeDuration, formatLastLogin, shortUserId } from "./admin-table-format";
+import { designColumnWidth, formatBadgeDuration, formatLastLogin, shortUserId } from "./admin-table-format";
 import { UserRowMenu } from "./user-row-menu";
 
 /** Columns of Figma 773:26403 (1280 px), widened for the 8-character ID (D010). */
@@ -34,7 +34,7 @@ export async function UsersTable({ rows, filtered }: { rows: DirectoryUser[]; fi
     <table className="w-full table-fixed border-collapse text-sm leading-5 text-white" aria-label={t("admin.users.table")} data-testid="users-table">
       <colgroup>
         {COLUMNS.map((column) => (
-          <col key={column.key} style={{ width: column.width }} />
+          <col key={column.key} style={{ width: designColumnWidth(column.width) }} />
         ))}
       </colgroup>
       <thead className="bg-page">

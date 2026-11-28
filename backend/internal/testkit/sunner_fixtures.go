@@ -90,7 +90,8 @@ func (d *TestDatabase) CreateSunner(t testing.TB, spec SunnerSpec) uuid.UUID {
 }
 
 // deleteSunner removes the Sunner's business rows children-first, then the
-// auth user (which cascades public.users and auth.identities).
+// auth user (which cascades public.users and auth.identities), then the
+// hashtags its kudos used that no other kudo uses any more (deleteOrphanHashtags).
 func (d *TestDatabase) deleteSunner(t testing.TB, id uuid.UUID) {
 	t.Helper()
 	const kudosOf = `(select k.id from public.kudos k where k.sender_id = $1 or k.receiver_id = $1)`
@@ -112,8 +113,21 @@ func (d *TestDatabase) deleteSunner(t testing.TB, id uuid.UUID) {
 		return
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
+	// Remembered before the kudos (and with them their kudo_hashtags rows) go.
+	var hashtags []uuid.UUID
+	if err := tx.QueryRow(ctx, `select coalesce(array_agg(distinct kh.hashtag_id), '{}') from public.kudo_hashtags kh where kh.kudo_id in `+kudosOf, id).
+		Scan(&hashtags); err != nil {
+		t.Errorf("testkit: delete sunner %s: %v", id, err)
+		return
+	}
 	for _, stmt := range statements {
 		if _, err := tx.Exec(ctx, stmt, id); err != nil {
+			t.Errorf("testkit: delete sunner %s: %v", id, err)
+			return
+		}
+	}
+	if len(hashtags) > 0 {
+		if err := deleteOrphanHashtags(ctx, tx, `h.id = any($1::uuid[])`, hashtags); err != nil {
 			t.Errorf("testkit: delete sunner %s: %v", id, err)
 			return
 		}

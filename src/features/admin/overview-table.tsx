@@ -1,5 +1,6 @@
 import { getRequestTranslator } from "@/i18n/get-request-translator";
 import type { OverviewRow } from "./admin-reports-api";
+import { designColumnWidth } from "./admin-table-format";
 
 /** Column widths of Figma 620:7712 (1280 px table) and their dictionary keys. */
 const COLUMNS = [
@@ -25,7 +26,7 @@ export async function OverviewTable({ rows }: { rows: OverviewRow[] }) {
     <table className="w-full table-fixed border-collapse text-sm text-white" aria-label={t("admin.overview.table")} data-testid="overview-table">
       <colgroup>
         {COLUMNS.map((column) => (
-          <col key={column.key} style={{ width: column.width }} />
+          <col key={column.key} style={{ width: designColumnWidth(column.width) }} />
         ))}
       </colgroup>
       <thead className="bg-admin-row-alt">

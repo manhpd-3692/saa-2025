@@ -25,8 +25,18 @@ const (
 
 // demoStorage is the local Storage API the demo images go to (service key, upsert).
 type demoStorage struct {
-	base string // ${SUPABASE_URL}/storage/v1
-	key  string
+	base   string // ${SUPABASE_URL}/storage/v1
+	key    string
+	client *http.Client
+}
+
+// newStorageClient never follows a redirect: the request carries the service key
+// (Authorization and apikey), and a 3xx to another host must not receive it (P7 S-C).
+// The 3xx response is returned as is and put reports it as a failed upload.
+func newStorageClient() *http.Client {
+	return &http.Client{
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}
 }
 
 // localStorage builds the Storage target and refuses anything but a loopback host,
@@ -43,7 +53,7 @@ func localStorage(rawURL, key string) (demoStorage, error) {
 	if !dbx.IsLoopbackHost(parsed.Hostname()) {
 		return demoStorage{}, fmt.Errorf("%s host %q is not local; refusing to upload", envSupabaseURL, parsed.Hostname())
 	}
-	return demoStorage{base: rawURL + "/storage/v1", key: key}, nil
+	return demoStorage{base: rawURL + "/storage/v1", key: key, client: newStorageClient()}, nil
 }
 
 // uploadDemoKudoImages stores the demo photo at the opaque key of every attached
@@ -93,7 +103,7 @@ func (s demoStorage) put(ctx context.Context, objectPath, contentType string, bo
 	req.Header.Set("apikey", s.key)
 	req.Header.Set("Content-Type", contentType)
 	req.Header.Set("x-upsert", "true")
-	resp, err := http.DefaultClient.Do(req)
+	resp, err := s.client.Do(req)
 	if err != nil {
 		return fmt.Errorf("upload %s: %w", objectPath, err)
 	}

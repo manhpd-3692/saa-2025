@@ -87,7 +87,7 @@ export function KudosKeyVisual() {
           <span className="sr-only"> {t("kudos-board.hero.logo")}</span>
         </h1>
         <div className="mt-[180px] flex justify-between">
-          <button type="button" onClick={() => actions?.runAction("compose")} className={`${PILL} w-[738px] hover:bg-primary-muted`}>
+          <button type="button" data-compose-entry onClick={() => actions?.runAction("compose")} className={`${PILL} w-[738px] hover:bg-primary-muted`}>
             <PencilIcon size={24} className="shrink-0" />
             {t("kudos-board.hero.compose")}
           </button>

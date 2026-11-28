@@ -42,7 +42,8 @@ export function FloatingActionButton() {
   }
 
   return (
-    <div ref={ref} data-testid="fab" className="fixed bottom-24 right-5 z-40 flex flex-col items-end gap-5 xl:bottom-[120px] xl:right-[138px]">
+    // data-compose-entry: pointing at or focusing the FAB prefetches the write-kudo window (F005, P14 W1).
+    <div ref={ref} data-testid="fab" data-compose-entry className="fixed bottom-24 right-5 z-40 flex flex-col items-end gap-5 xl:bottom-[120px] xl:right-[138px]">
       {open && (
         <ul className="flex flex-col items-end gap-5">
           <li>

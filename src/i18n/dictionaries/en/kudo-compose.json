@@ -3,6 +3,7 @@
   "kudo-compose.title.edit": "Edit your kudo",
   "kudo-compose.loading": "Loading...",
   "kudo-compose.loadFailed": "This kudo could not be loaded for editing. Please try again.",
+  "kudo-compose.windowLoadFailed": "The write-kudo window could not be opened. Please try again.",
   "kudo-compose.recipient.label": "Recipient",
   "kudo-compose.recipient.placeholder": "Search",
   "kudo-compose.recipient.empty": "No matching Sunner.",

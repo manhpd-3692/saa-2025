@@ -3,6 +3,7 @@
   "kudo-compose.title.edit": "Chỉnh sửa bài viết của bạn",
   "kudo-compose.loading": "Đang tải...",
   "kudo-compose.loadFailed": "Không tải được Kudos để sửa. Vui lòng thử lại.",
+  "kudo-compose.windowLoadFailed": "Không mở được cửa sổ viết Kudos. Vui lòng thử lại.",
   "kudo-compose.recipient.label": "Người nhận",
   "kudo-compose.recipient.placeholder": "Tìm kiếm",
   "kudo-compose.recipient.empty": "Không tìm thấy Sunner phù hợp.",

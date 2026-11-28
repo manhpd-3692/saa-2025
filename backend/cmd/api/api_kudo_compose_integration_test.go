@@ -93,6 +93,7 @@ func TestKudoEditThroughTheRouter(t *testing.T) {
 	receiver, _ := h.sunner(testkit.SunnerSpec{Name: "Locked Receiver"})
 	other, otherToken := h.sunner(testkit.SunnerSpec{})
 	kudoID := h.createKudo(senderToken, receiver, "editflow")
+	h.db.DeleteHashtagsAtCleanup(t, "editflow") // the author's save below moves the kudo to #changed
 	spam := h.db.CreateKudo(t, testkit.KudoSpec{Sender: sender, Receiver: receiver, Spam: true}).String()
 	snapshot := func(id string) string {
 		return h.scalar(`select title || '|' || receiver_id || '|' || updated_at::text from public.kudos where id = $1`, id)
