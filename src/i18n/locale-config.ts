@@ -31,6 +31,7 @@ export const DICTIONARY_NAMESPACES = [
   "notifications",
   "admin",
   "moderation",
+  "campaigns",
 ] as const;
 export type DictionaryNamespace = (typeof DICTIONARY_NAMESPACES)[number];
 
