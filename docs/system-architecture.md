@@ -480,11 +480,45 @@ Tests: `e2e/admin-kudo-moderation.spec.ts`; Vitest `kudo-decision.test.ts`, `sea
 `moderation_review_filter_test.go`, `moderation_list_integration_test.go`,
 `api_moderation_review_integration_test.go`.
 
+## Admin campaign settings (F012)
+
+`/admin/settings` (`src/app/admin/settings/page.tsx`, code in `src/features/campaigns/`) lists every heart-boost
+campaign newest start first (read on the server, then add / edit / delete from the browser against Go). Four
+ADMIN routes (PROFILE + `RequireAdmin`), package `backend/internal/campaign`, registered in
+`backend/cmd/api/wire_campaign.go`; fields and errors in [`backend/README.md`](../backend/README.md):
+
+| Route | Answer |
+|---|---|
+| `GET /api/v1/admin/campaigns` | All campaigns, newest start first |
+| `POST /api/v1/admin/campaigns` | 201 with the row; the author is the verified caller, never the body |
+| `PATCH /api/v1/admin/campaigns/{id}` | 200 with the row; all four values, last write wins |
+| `DELETE /api/v1/admin/campaigns/{id}` | 204; 404 `campaign_not_found` when already gone |
+
+**Go is the validation authority.** `campaign_input_validation.go` checks name (1..100 characters after trimming),
+both times, end after start, and multiplier (whole 2..10); the page's `campaign-form-rules.ts` only mirrors it
+for early feedback, and a 422 from Go marks the same fields. Each handler also calls `adminCaller` and answers
+403 if mounted outside the ADMIN chain.
+
+**Time zone.** Admins type `YYYY-MM-DDTHH:mm` as a wall clock time in `Asia/Ho_Chi_Minh`;
+`ParseLocalMinute` (`campaign_time_parsing.go`) turns it into an absolute instant (`2025-12-23T10:00` is
+`2025-12-23T03:00:00Z`) and the API returns RFC 3339 UTC. The page shows the instants back in the same zone.
+
+**Interaction with F008.** `GetActiveCampaignWithMaxMultiplier` (`db/queries/gamification.sql`) picks campaigns
+with `starts_at <= now() < ends_at`: start inclusive, end exclusive. Overlapping windows are stored as typed
+(no overlap check); when several are active the highest multiplier wins. A heart stores its own weight, so
+editing a campaign never changes hearts already given. Deleting one sets `hearts.campaign_id` to null through
+the foreign key and leaves `hearts.weight` unchanged.
+
+Tests: `e2e/admin-campaign-settings.spec.ts` (fixtures in `e2e/support/campaign-fixtures.ts`); Vitest
+`campaign-form-rules.test.ts`, `campaign-local-time.test.ts`; Go `campaign_input_validation_test.go`,
+`campaign_time_parsing_test.go`, `campaign_integration_test.go`, `cmd/api/api_admin_campaigns_integration_test.go`.
+
 ## Planned (not yet in code)
 
 | Item | Phase |
 |---|---|
-| Feature routes and screens | 13 |
 | Final integration, E2E, docs | 14 |
+
+No feature routes or screens are planned beyond phase 13.
 
 Source of truth for phases: `plans/261109-1626-saa-2025-website/plan.md`.

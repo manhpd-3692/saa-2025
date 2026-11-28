@@ -303,6 +303,39 @@ characters of the visible text, plus an ellipsis when cut.
 **Integration fixtures** (`moderation_list_integration_test.go`) date their kudos in March 2004 (report time
 zone), so they never meet seed data or other suites' rows.
 
+## Admin campaign endpoints (F012, `wire_campaign.go`)
+
+All four are ADMIN routes (401 without a token, 403 `forbidden` for a `user` role, before any query); each
+handler also refuses with 403 when mounted outside the ADMIN chain. Package `internal/campaign`, queries in
+`db/queries/campaigns.sql`. A row is `{id, name, startsAt, endsAt, multiplier}` with RFC 3339 UTC instants.
+
+| Route | Answer | Notable errors |
+|---|---|---|
+| `GET /api/v1/admin/campaigns` | 200, every campaign, newest start first, no paging | none |
+| `POST /api/v1/admin/campaigns` | 201 with the row | 400 `invalid_request`; 422 `validation_failed` |
+| `PATCH /api/v1/admin/campaigns/{id}` | 200 with the row | same, plus 404 `campaign_not_found` |
+| `DELETE /api/v1/admin/campaigns/{id}` | 204, `Cache-Control: no-store` | 404 `campaign_not_found` |
+
+A malformed `{id}` is the same 404 as a missing one.
+
+**Body** (POST and PATCH): one JSON object `{name, startsAt, endsAt, multiplier}`. `startsAt` and `endsAt` are
+exactly `YYYY-MM-DDTHH:mm` (zero-padded, no seconds or offset), read as `Asia/Ho_Chi_Minh` wall clock time and
+stored as the instant. Name: 1..100 characters after trimming, no control characters. `multiplier`: a whole
+number from 2 to 10; create defaults it to 2 when omitted or `null`, edit requires it. The author is the verified
+caller, never the body. Overlapping windows are accepted.
+
+**Errors.** 422 `validation_failed` lists every refused field as `fields: [{field, code}]`, nothing written.
+Codes: `required`, `invalid` (malformed time, fraction or non-number multiplier, control character in the
+name), `too_long`, `not_after_start` (on `endsAt`, equal times too), `out_of_range` (multiplier). A value of
+the wrong JSON type (a number for the name, text for the multiplier) is a field error, so 422. A body that
+is not one JSON object, has anything after it, or is larger than 4 KiB is 400 `invalid_request`.
+
+**Delete.** Hearts that referenced the campaign keep `weight`; the foreign key sets their `campaign_id` to null.
+
+**Integration fixtures** (`campaign_integration_test.go`, `cmd/api/api_admin_campaigns_integration_test.go`) date
+their campaigns in 2005, so none is ever active; the start-inclusive / end-exclusive boundary test inserts
+campaigns at `now()` inside a transaction that is rolled back.
+
 ## Upload lifecycle and cleanup
 
 `kudo_uploads.state`: `pending` (uploaded, not in a kudo) -> `attached` (saved with a kudo). Removing

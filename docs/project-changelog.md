@@ -4,6 +4,23 @@ What each delivered phase changed, newest first. Phase scope and status live in
 [`plans/261109-1626-saa-2025-website/plan.md`](../plans/261109-1626-saa-2025-website/plan.md);
 current structure in [`system-architecture.md`](system-architecture.md).
 
+## Phase 13: admin campaign settings, F012 (commit `ef72dbf`, 2026-11-29)
+
+- Added: `/admin/settings`: campaign table (newest start first, `x{n}` tag with hint), Add / Edit form with a
+  date-time picker typed in `Asia/Ho_Chi_Minh`, row menu and delete confirmation.
+- Added: Go routes `GET` / `POST /api/v1/admin/campaigns` and `PATCH` / `DELETE /api/v1/admin/campaigns/{id}`
+  (`wire_campaign.go`, `internal/campaign`, `db/queries/campaigns.sql`), ADMIN class; Go validates every field
+  and answers 422 `validation_failed` with the refused fields.
+- Added: typed times `YYYY-MM-DDTHH:mm` read as Vietnam time and stored as instants; multiplier 2..10, create
+  defaults to 2; a body that is not one JSON object, or over 4 KiB, is 400 `invalid_request`.
+- Added: overlapping campaigns are allowed (F008 applies the highest multiplier); editing keeps the weight of
+  hearts already given; deleting sets `hearts.campaign_id` to null and keeps the weight.
+- Changed: `date-range-calendar.tsx` shared with the new picker; `locale-config.ts` loads the `campaigns` dictionary.
+- Added: Playwright spec `e2e/admin-campaign-settings.spec.ts` (fixtures in `e2e/support/campaign-fixtures.ts`,
+  crash-safe snapshot for the empty-list test); Vitest and Go unit and integration tests (Go fixtures dated 2005).
+- Docs: F012 section in `system-architecture.md` (planned list now only phase 14); campaign routes in
+  `backend/README.md`; spec row in `e2e/README.md`.
+
 ## Phase 12: admin kudo moderation and author spam alert, F011 (commit `a0d30a9`, 2026-11-29)
 
 - Added: `/admin/review` Review content: every kudo newest first, 20 a page, Sender / Receiver / Status / date

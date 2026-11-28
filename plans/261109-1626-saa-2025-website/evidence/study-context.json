@@ -1,8 +1,8 @@
 {
-  "task": "Phase 12: admin kudo moderation review list and Spam/Public decisions, author spam alert on kudo detail (F011)",
+  "task": "Phase 13: admin campaign settings (F012) - campaign table, add/edit form with date-time picker, delete confirmation, admin-only CRUD",
   "mode": "code",
-  "acceptanceCriteria": ["A2 Admin Review content", "A3 Admin Review content Search", "Action Spam", "Action Public", "C_Filter", "Dropdown list nguoi da gui", "Dropdown list nguoi nhan", "Dropdown list status", "KUDO spam", "Alert Overlay KUDO spam"],
-  "touchpoints": ["backend/internal/moderation/", "backend/db/queries/moderation.sql", "backend/cmd/api/wire_moderation_review.go", "backend/internal/kudo/{mask_sender,visible_text}.go", "backend/internal/admin/report_date_range.go", "backend/db/seeds/demo_notifications.sql", "src/app/admin/review/", "src/features/moderation/", "src/features/admin/", "src/features/kudos-board/kudo-detail-overlay.tsx", "src/app/(shell)/kudos/layout.tsx", "e2e/admin-kudo-moderation.spec.ts"],
-  "blastRadius": ["kudo detail page and overlay", "board and profile visibility after Spam/Public", "spam warning notifications", "P11 shared admin components (additive)", "maskSender refactor"],
-  "contracts": ["GET /api/v1/admin/kudos", "GET /api/v1/admin/kudos/people", "POST spam/public with expectedVersion, 409 stale_decision", "ADMIN route class + in-handler role re-check", "R02 real anonymous sender admin only"]
+  "acceptanceCriteria": ["A5 Admin Setting", "A6 add new Campaign", "A7 add Campaign filled", "A8 Edit Campaign", "Popup delete campaign", "Action Campaign", "date picker", "pick date", "Dropdown chon thoi gian"],
+  "touchpoints": ["backend/internal/campaign/", "backend/db/queries/campaigns.sql", "backend/cmd/api/wire_campaign.go", "src/app/admin/settings/", "src/features/campaigns/", "src/features/admin/date-range-calendar.tsx", "src/i18n/", "e2e/admin-campaign-settings.spec.ts", "e2e/support/campaign-fixtures.ts"],
+  "blastRadius": ["F008 campaign lookup and x2 badge", "stored heart weights on edit/delete", "P11 range picker calendar (additive)"],
+  "contracts": ["GET/POST /api/v1/admin/campaigns", "PATCH/DELETE /api/v1/admin/campaigns/{id}", "ADMIN route class", "422 shared envelope error.fields", "Asia/Ho_Chi_Minh wall time to instant", "F008 inclusive start exclusive end"]
 }

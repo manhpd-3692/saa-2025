@@ -1,20 +1,20 @@
 { "score": 9.5, "criticalCount": 0, "decision": "SEALED",
   "acceptanceCovered": [
-    "A2 Admin Review content: PASS round 0 (reports/verify-admin-review-content.md)",
-    "A3 Admin Review content Search: PASS round 0 (reports/verify-admin-review-content-search.md)",
-    "Action Spam: PASS round 0 (reports/verify-admin-action-spam.md)",
-    "Action Public: PASS round 0 (reports/verify-admin-action-public.md)",
-    "C_Filter: PASS round 0 (reports/verify-admin-filter.md)",
-    "Dropdown list nguoi da gui: PASS after fix round 1 (reports/verify-admin-dropdown-sender.md)",
-    "Dropdown list nguoi nhan: PASS after fix round 1 (reports/verify-admin-dropdown-receiver.md)",
-    "Dropdown list status: PASS after fix round 1 (reports/verify-admin-dropdown-status.md)",
-    "KUDO spam: PASS round 0 (reports/verify-kudo-spam.md)",
-    "Alert Overlay KUDO spam: PASS after fix round 1 (reports/verify-kudo-spam-alert-overlay.md)"
+    "A5 Admin Setting: PASS after fix round 1 (reports/verify-admin-setting.md)",
+    "A6 add new Campaign: PASS after fix round 1 (reports/verify-admin-setting-add-new-campaign.md)",
+    "A7 add Campaign filled: PASS after fix round 1 (reports/verify-admin-setting-add-campaign-filled.md)",
+    "A8 Edit Campaign: PASS after fix round 1 (reports/verify-admin-setting-edit-campaign.md)",
+    "Popup delete campaign: PASS after fix round 1 (reports/verify-admin-popup-delete-campaign.md)",
+    "Action Campaign: PASS after fix round 1 (reports/verify-admin-action-campaign.md)",
+    "date picker: PASS after fix round 1 (reports/verify-admin-date-picker.md)",
+    "pick date: PASS after fix round 1 (reports/verify-admin-pick-date.md)",
+    "Dropdown chon thoi gian: PASS after fix round 1 (reports/verify-admin-dropdown-time-range.md)"
   ],
-  "regressionChecked": ["gofmt", "go vet", "go test", "go test -tags integration", "tsc", "eslint", "vitest 431", "playwright e2e full suite 149", "next build", "P11 admin dropdowns unchanged", "F005 FR-602 spam edit refusal"],
+  "regressionChecked": ["gofmt", "go vet", "go test", "go test -tags integration", "tsc", "eslint", "vitest 442", "playwright e2e full suite 161", "next build", "P11 range picker spec"],
   "contractStatus": "OK", "refuted": [], "unproven": [], "reachableRegressions": [],
   "findings": [
-    { "severity": "Warning", "category": "Input validation", "location": "backend/internal/moderation/moderation_review_filter.go:67", "summary": "W1 NUL or invalid UTF-8 in q caused 500 (fixed: cutQuery strips NUL and ToValidUTF8, unit + API tests)", "disposition": "Accept" },
-    { "severity": "Warning", "category": "Process", "location": "plans/261109-1626-saa-2025-website/phase-12-admin-kudo-moderation.md:54", "summary": "W2 plan checkboxes (ticked at delivery)", "disposition": "Accept" },
-    { "severity": "Suggestion", "category": "Accessibility", "location": "src/features/moderation/spam-alert-overlay.tsx:1", "summary": "R2 Escape on a header popover trigger closes the alert first (low)", "disposition": "Defer" }
+    { "severity": "Warning", "category": "Input validation", "location": "backend/internal/campaign/campaign_time_parsing.go:41", "summary": "W1 loose hour format (fixed: strict YYYY-MM-DDTHH:mm)", "disposition": "Accept" },
+    { "severity": "Warning", "category": "Test infrastructure", "location": "e2e/support/campaign-fixtures.ts:1", "summary": "W2/R1 empty-list fixture could lose or wedge campaigns (fixed: snapshot schema in same tx, valid-row restore, drop on failure)", "disposition": "Accept" },
+    { "severity": "Warning", "category": "API contract", "location": "backend/internal/campaign/campaign_handler.go:1", "summary": "W3 wrong-typed fields returned 400 (fixed: 422 field errors, trailing JSON 400)", "disposition": "Accept" },
+    { "severity": "Suggestion", "category": "Spec", "location": "plans/261109-1626-saa-2025-website/spec/admin-campaign-settings/technical-spec.md:1", "summary": "S1 amend 422 body shape to shared envelope", "disposition": "Defer" }
   ] }

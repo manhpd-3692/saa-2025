@@ -117,15 +117,15 @@ P2 (đường rủi ro đầu-cuối: provision, JWT, `/me`...) không có màn 
 | 69 | Dropdown list status | (ngoài checklist) | P12 | 1002:15559 | `docs/figma-refs/admin/admin-dropdown-status.png` | F011 FR-203 · BR-001 · SC-001 | Done (PASS) | 1 | a0d30a9 |
 | 70 | KUDO spam | (ngoài checklist) | P12 | 3127:24099 hoặc 3127:24672 | `docs/figma-refs/user/kudo-spam.png` | F011 FR-304,401 · BR-006,008 · SC-008 · F006 FR-001 | Done (PASS) | 0 | a0d30a9 |
 | 71 | Alert Overlay (KUDO spam) | (ngoài checklist) | P12 | 3127:24099 hoặc 3127:24672 | `docs/figma-refs/user/kudo-spam-alert-overlay.png` | F011 FR-401,402 · BR-006 · SC-008 · F004 FR-103 | Done (PASS) | 1 | a0d30a9 |
-| 72 | A5 Admin - Setting | (ngoài checklist) | P13 | 820:10492 | `docs/figma-refs/admin/admin-setting.png` | F012 FR-101,102,103,405,601 · BR-006 · SC-001,004,008 | Pending | 0 | - |
-| 73 | A6 add new Campaign | (ngoài checklist) | P13 | 820:11445 | `docs/figma-refs/admin/admin-setting-add-new-campaign.png` | F012 FR-201,203,401,402,403 · BR-001,002,003 · SC-002,003 | Pending | 0 | - |
-| 74 | A7 add Campaign (đã điền) | (ngoài checklist) | P13 | 832:12113 | `docs/figma-refs/admin/admin-setting-add-campaign-filled.png` | F012 FR-201,401,402,602 · BR-001,002,003,007 · SC-002,003,006 | Pending | 0 | - |
-| 75 | A8 Edit Campaign | (ngoài checklist) | P13 | 832:12299 | `docs/figma-refs/admin/admin-setting-edit-campaign.png` | F012 FR-202,401,402,403 · BR-005 · SC-003,005,007 | Pending | 0 | - |
-| 76 | Popup delete campaign | (ngoài checklist) | P13 | 1760:8926 | `docs/figma-refs/admin/admin-popup-delete-campaign.png` | F012 FR-404 · BR-005 · SC-005,007 | Pending | 0 | - |
-| 77 | Action - Campaign | (ngoài checklist) | P13 | 820:11429 | `docs/figma-refs/admin/admin-action-campaign.png` | F012 FR-405 · BR-006 · SC-004 | Pending | 0 | - |
-| 78 | date picker | (ngoài checklist) | P13 | 1413:9045 | `docs/figma-refs/admin/admin-date-picker.png` | F012 FR-203 · BR-002,007 · SC-003,006 | Pending | 0 | - |
-| 79 | pick date | (ngoài checklist) | P13 | 2492:9140 | `docs/figma-refs/admin/admin-pick-date.png` | F012 FR-203 · BR-002,007 · SC-003,006 | Pending | 0 | - |
-| 80 | Dropdown chọn thời gian | (ngoài checklist) | P13 | 860:14284 | `docs/figma-refs/admin/admin-dropdown-time-range.png` | F012 FR-203 · BR-007 · SC-006 | Pending | 0 | - |
+| 72 | A5 Admin - Setting | (ngoài checklist) | P13 | 820:10492 | `docs/figma-refs/admin/admin-setting.png` | F012 FR-101,102,103,405,601 · BR-006 · SC-001,004,008 | Done (PASS) | 1 | ef72dbf |
+| 73 | A6 add new Campaign | (ngoài checklist) | P13 | 820:11445 | `docs/figma-refs/admin/admin-setting-add-new-campaign.png` | F012 FR-201,203,401,402,403 · BR-001,002,003 · SC-002,003 | Done (PASS) | 1 | ef72dbf |
+| 74 | A7 add Campaign (đã điền) | (ngoài checklist) | P13 | 832:12113 | `docs/figma-refs/admin/admin-setting-add-campaign-filled.png` | F012 FR-201,401,402,602 · BR-001,002,003,007 · SC-002,003,006 | Done (PASS) | 1 | ef72dbf |
+| 75 | A8 Edit Campaign | (ngoài checklist) | P13 | 832:12299 | `docs/figma-refs/admin/admin-setting-edit-campaign.png` | F012 FR-202,401,402,403 · BR-005 · SC-003,005,007 | Done (PASS) | 1 | ef72dbf |
+| 76 | Popup delete campaign | (ngoài checklist) | P13 | 1760:8926 | `docs/figma-refs/admin/admin-popup-delete-campaign.png` | F012 FR-404 · BR-005 · SC-005,007 | Done (PASS) | 1 | ef72dbf |
+| 77 | Action - Campaign | (ngoài checklist) | P13 | 820:11429 | `docs/figma-refs/admin/admin-action-campaign.png` | F012 FR-405 · BR-006 · SC-004 | Done (PASS) | 1 | ef72dbf |
+| 78 | date picker | (ngoài checklist) | P13 | 1413:9045 | `docs/figma-refs/admin/admin-date-picker.png` | F012 FR-203 · BR-002,007 · SC-003,006 | Done (PASS) | 1 | ef72dbf |
+| 79 | pick date | (ngoài checklist) | P13 | 2492:9140 | `docs/figma-refs/admin/admin-pick-date.png` | F012 FR-203 · BR-002,007 · SC-003,006 | Done (PASS) | 1 | ef72dbf |
+| 80 | Dropdown chọn thời gian | (ngoài checklist) | P13 | 860:14284 | `docs/figma-refs/admin/admin-dropdown-time-range.png` | F012 FR-203 · BR-007 · SC-006 | Done (PASS) | 1 | ef72dbf |
 
 ## Tổng hợp theo phase
 
