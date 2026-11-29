@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { CloseIcon } from "@/components/shell/shell-icons";
 import { trapTabKey } from "@/features/kudo-compose/dialog-focus-trap";
 import { fillText } from "@/features/kudos-board/kudo-board-format";
@@ -32,6 +32,19 @@ export function SecretBoxModal({ onClose }: { onClose: (changed: boolean) => voi
   const dialog = useRef<HTMLDivElement>(null);
   const giftTimer = useRef(0);
   const close = () => onClose(state.changed);
+  const closeOnEscape = useEffectEvent(close);
+
+  // Esc is heard on the document, not the dialog: clicking the box swaps it for a static picture
+  // while it opens, which drops focus to <body> where a dialog-level handler never sees the key.
+  useEffect(() => {
+    function onDocumentKeyDown(event: globalThis.KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
+      closeOnEscape();
+    }
+    document.addEventListener("keydown", onDocumentKeyDown);
+    return () => document.removeEventListener("keydown", onDocumentKeyDown);
+  }, []);
 
   useEffect(() => {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -100,11 +113,6 @@ export function SecretBoxModal({ onClose }: { onClose: (changed: boolean) => voi
     : "";
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === "Escape") {
-      event.stopPropagation();
-      close();
-      return;
-    }
     trapTabKey(event, dialog.current);
   }
 

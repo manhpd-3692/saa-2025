@@ -87,6 +87,11 @@ test("an open whose answer is lost is retried with the same Idempotency-Key: the
   await page.unroute(OPEN_PATH);
   await picture(page).click(); // the next box is a new intent
   await expect(modal(page).getByTestId("secret-box-unopened")).toHaveText(pad2(before - 2));
+
+  // The clicked box is swapped for a static picture while it opens, so focus has left the dialog;
+  // Esc must still close the window (SCR-secret-box-modal E10).
+  await page.keyboard.press("Escape");
+  await expect(modal(page)).toHaveCount(0);
 });
 
 test.describe("other Sunners", () => {
