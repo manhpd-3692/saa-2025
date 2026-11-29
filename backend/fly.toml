@@ -1,0 +1,29 @@
+# Fly.io config for the Go API (see docs/deployment.md).
+# Change `app` to the name you create with `fly apps create`; secrets are set with `fly secrets set`.
+app = "saa-2025-api"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  # Keep one machine warm: the Next.js launch gate waits only 1.5 s for GET /events/current,
+  # and a cold start would let the first visitor skip the Countdown page.
+  min_machines_running = 1
+
+  # /healthz also pings the database, so a Supabase outage marks the machine unhealthy.
+  # The API cannot serve anything without the database, so that is acceptable.
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/healthz"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
