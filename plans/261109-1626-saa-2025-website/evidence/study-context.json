@@ -1,0 +1,8 @@
+{
+  "task": "Phase 14: final integration - eight course-checklist E2E specs, full suites, query performance pass, 1280 px visual pass, docs",
+  "mode": "code",
+  "acceptanceCriteria": ["Login", "Homepage SAA", "He thong giai", "Countdown Prelaunch", "Da ngon ngu", "Sun Kudos", "Viet Kudos", "Like Kudos"],
+  "touchpoints": ["e2e/checklist/", "e2e/support/", "e2e/sunner-profiles*.spec.ts", "e2e/write-kudo-window-loading.spec.ts", "backend/db/queries/kudo_read.sql", "backend/cmd/seed/seed_kudo_images.go", "backend/internal/testkit/", "src/features/kudo-compose/", "src/app/(shell)/kudos/page.tsx", "src/features/admin/", "README.md", "docs/"],
+  "blastRadius": ["board sidebar stats query", "compose window loading on every shell page", "admin tables layout", "seed Storage client"],
+  "contracts": ["GET /api/v1/kudos/sidebar results unchanged", "all phase SC re-run in full suites", "R17 desktop min width"]
+}

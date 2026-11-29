@@ -1,0 +1,50 @@
+# 2026-11-29T03:50:44+07:00 HEAD cf11ce6 (working tree has the P14 changes)
+go version go1.27.3 linux/amd64
+gofmt -l: [] exit=0
+go vet exit=0
+go vet -tags integration exit=0
+ok  	github.com/manhpd-3692/saa-2025/backend/cmd/api	0.037s
+?   	github.com/manhpd-3692/saa-2025/backend/cmd/purge-uploads	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/cmd/seed	0.024s
+?   	github.com/manhpd-3692/saa-2025/backend/db/seeds	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/admin	0.018s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/auth	0.105s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/campaign	0.012s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/config	0.025s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/db	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/dbx	0.018s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/events	0.015s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/gamification	0.018s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/httpx	0.018s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/kudo	0.036s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/moderation	0.018s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/notification	0.009s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/profile	[no test files]
+?   	github.com/manhpd-3692/saa-2025/backend/internal/testkit	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/upload	0.066s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/user	[no test files]
+go test ./... exit=0
+ok  	github.com/manhpd-3692/saa-2025/backend/cmd/api	8.170s
+?   	github.com/manhpd-3692/saa-2025/backend/cmd/purge-uploads	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/cmd/seed	0.033s
+?   	github.com/manhpd-3692/saa-2025/backend/db/seeds	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/admin	1.862s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/auth	4.081s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/campaign	0.675s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/config	0.011s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/db	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/dbx	0.795s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/events	0.016s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/gamification	7.879s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/httpx	0.021s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/kudo	8.627s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/moderation	6.568s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/notification	5.294s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/profile	0.981s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/testkit	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/upload	1.266s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/user	[no test files]
+go test -tags integration ./... exit=0
+hashtags before integration run=8 after=8
+go: -race requires cgo; enable cgo by setting CGO_ENABLED=1
+go test -race (one package, probe) exit=2

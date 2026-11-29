@@ -1,0 +1,17 @@
+﻿
+> saa-2025@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/Users/phan.duc.manh/sourcecode/saa-2025
+
+
+ Test Files  40 passed (40)
+      Tests  446 passed (446)
+   Start at  04:54:18
+   Duration  2.76s (transform 40%, import 37%, tests 17%, worker 6%)
+
+    Isolate  40 workers spawned · ~499ms startup each (spawn + environment, per file)
+             at least ~1.32s faster with isolate: false — reuses workers across files instead of one per file
+
+exit=0

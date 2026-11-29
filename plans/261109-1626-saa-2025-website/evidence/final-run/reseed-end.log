@@ -1,0 +1,12 @@
+﻿auth health: 200
+saa_api can now log in.
+wsl : 2026/11/29 05:08:01 INFO demo kudo images stored objects=16
+At line:13 char:1
++ wsl bash -l "$S/stack-db.sh" seed live *> "$out\reseed-end.log"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026/11/29 05:0...ored objects=16:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026/11/29 05:08:01 INFO seed applied scenario=live start_at=2026-11-28T05:07:59+07:00 
+ceremony_at=2026-12-13T05:07:59+07:00 users=25 kudos=64 hearts=187 secret_boxes=31
+seeded live

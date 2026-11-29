@@ -1,0 +1,28 @@
+﻿
+Running 12 tests using 1 worker
+
+node.exe : (node:20584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:20584) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\admin-campaign-settings.spec.ts:49:3 › Setting list (rows 72, 77) › lists every campaign newest start first: ID, name with its x{n} tag and hover hint, both times in Vietnam time, ⋯ with Edit and Delete (FR-101, FR-102, FR-405, SC-001, SC-008) (4.3s)
+  ok  2 [chromium] › e2e\admin-campaign-settings.spec.ts:99:3 › Setting list (rows 72, 77) › with no campaign the empty message shows and Add Campaign still opens the form; a stalled read shows the error with Retry (FR-103, DEC-001) (13.1s)
+  ok  3 [chromium] › e2e\admin-campaign-settings.spec.ts:124:3 › Add and Edit form (rows 73–75) › Add opens empty with multiplier 2; every wrong field is marked and nothing is saved; a valid save (double click) stores one row in Vietnam time and shows it without a reload (FR-201, FR-401, FR-402, BR-001..BR-003, BR-007, SC-002, SC-003, SC-006) (4.4s)
+  ok  4 [chromium] › e2e\admin-campaign-settings.spec.ts:176:3 › Add and Edit form (rows 73–75) › a failed save keeps the form open with the typed values and says so; saving again works (E10, SM-001) (2.2s)
+  ok  5 [chromium] › e2e\admin-campaign-settings.spec.ts:194:3 › Add and Edit form (rows 73–75) › Edit opens filled; Escape on a changed form discards it; a changed end saves and the row shows it (FR-202, FR-401, FR-403, US003, SC-003) (3.6s)
+  ok  6 [chromium] › e2e\admin-campaign-settings.spec.ts:239:3 › Date-time picker (rows 78–80) › a day is picked on the calendar and the time in the columns; an end day before the start is disabled; Escape closes the picker, then the form, saving nothing (FR-203, FR-403, BR-002, BR-007) (2.5s)
+  ok  7 [chromium] › e2e\admin-campaign-settings.spec.ts:289:3 › Delete (row 76) › the popup names the campaign; Cancel and Escape keep it; a failed delete keeps it and says so; Confirm removes it (FR-404, US004, E13) (3.0s)
+  ok  8 [chromium] › e2e\admin-campaign-settings.spec.ts:320:3 › Delete (row 76) › a campaign another admin deleted meanwhile: saving its edit or confirming its delete says it no longer exists and refreshes the list (DEC-002, SC-007) (3.4s)
+  ok  9 [chromium] › e2e\admin-campaign-settings.spec.ts:343:3 › Like Kudos cross-check › a x3 campaign added in the form weighs a new heart 3 on the kudo; editing and deleting it keeps that heart at 3 (F008 BR-004, BR-005, SC-005) (7.0s)
+campaign snapshot e2e_p13_campaign_snapshot could not be restored and is dropped: Error: psql in container 
+"supabase_db_saa-2025" failed: ERROR:  column "name" does not exist LINE 2:           select id, name, starts_at, 
+ends_at, multiplier, c...
+  ok 10 [chromium] › e2e\admin-campaign-settings.spec.ts:390:3 › empty-list snapshot safety (review R1) › a left-over snapshot restores only rows whose author and heart still exist, and one that cannot be read is dropped instead of wedging later runs (7.3s)
+  ok 11 [chromium] › e2e\admin-campaign-settings.spec.ts:419:3 › language and access › the page, menu, form and popup follow the chosen language (FR-002) (2.4s)
+  ok 12 [chromium] › e2e\admin-campaign-settings.spec.ts:453:5 › language and access › as a Sunner without the admin role › the page is Forbidden and every campaign endpoint answers 403, or 401 without a token, changing nothing (FR-601, BR-006, SC-004) (2.7s)
+
+  12 passed (57.1s)

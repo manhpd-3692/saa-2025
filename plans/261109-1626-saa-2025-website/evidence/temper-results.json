@@ -1,0 +1,14 @@
+{
+  "commands": [
+    {"command": "gofmt -l . / go vet ./...", "exitCode": 0, "status": "pass", "summary": "0 files, vet clean (evidence/final-run/go-gate.log)", "ts": "2026-11-29T09:00:00Z"},
+    {"command": "go test -count=1 ./...", "exitCode": 0, "status": "pass", "summary": "14 packages ok", "ts": "2026-11-29T09:00:00Z"},
+    {"command": "go test -count=1 -tags integration ./...", "exitCode": 0, "status": "pass", "summary": "all packages ok on final code", "ts": "2026-11-29T09:00:00Z"},
+    {"command": "npm run typecheck", "exitCode": 0, "status": "pass", "summary": "tsc clean (evidence/final-run/typecheck.log)", "ts": "2026-11-29T09:00:00Z"},
+    {"command": "npm run lint", "exitCode": 0, "status": "pass", "summary": "eslint 0 (evidence/final-run/lint.log)", "ts": "2026-11-29T09:00:00Z"},
+    {"command": "npm test", "exitCode": 0, "status": "pass", "summary": "vitest 446 (evidence/final-run/vitest.log)", "ts": "2026-11-29T09:00:00Z"},
+    {"command": "npm run build", "exitCode": 0, "status": "pass", "summary": "next build (evidence/final-run/build.log)", "ts": "2026-11-29T09:00:00Z"},
+    {"command": "npx playwright test (full suite incl. 8 checklist specs, 1 worker)", "exitCode": 0, "status": "pass", "summary": "202/202 after reseed live (evidence/final-run/playwright-full.log)", "ts": "2026-11-29T09:00:00Z"},
+    {"command": "EXPLAIN ANALYZE demo and scaled volumes", "exitCode": 0, "status": "pass", "summary": "sidebar own-stats rewritten 302 ms to 0.17 ms at scale; no migration (evidence/p14-performance/)", "ts": "2026-11-29T09:00:00Z"},
+    {"command": "go test -race", "exitCode": 0, "status": "skipped", "summary": "requires cgo; no gcc in WSL", "ts": "2026-11-29T09:00:00Z"}
+  ]
+}

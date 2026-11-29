@@ -1,0 +1,274 @@
+[
+  {
+    "name": "home",
+    "url": "/",
+    "status": 200,
+    "finalUrl": "/",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "awards",
+    "url": "/awards",
+    "status": 200,
+    "finalUrl": "/awards",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "community-standards",
+    "url": "/community-standards",
+    "status": 200,
+    "finalUrl": "/community-standards",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "kudos-board",
+    "url": "/kudos",
+    "status": 200,
+    "finalUrl": "/kudos",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "kudo-detail",
+    "url": "/kudos/f4645047-f40c-4928-8967-4591e2c06d85",
+    "status": 200,
+    "finalUrl": "/kudos/f4645047-f40c-4928-8967-4591e2c06d85",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "profile-own",
+    "url": "/profile",
+    "status": 200,
+    "finalUrl": "/profile",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "profile-teammate",
+    "url": "/profile/d0000000-0000-4000-8000-000000000002",
+    "status": 200,
+    "finalUrl": "/profile/d0000000-0000-4000-8000-000000000002",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "notifications-panel",
+    "url": "/",
+    "status": 200,
+    "finalUrl": "/",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "login",
+    "url": "/login",
+    "status": 200,
+    "finalUrl": "/login",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "forbidden-403",
+    "url": "/admin",
+    "status": 200,
+    "finalUrl": "/admin",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "not-found-404",
+    "url": "/no-such-page",
+    "status": 404,
+    "finalUrl": "/no-such-page",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "admin-overview",
+    "url": "/admin",
+    "status": 200,
+    "finalUrl": "/admin",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "admin-users",
+    "url": "/admin/users",
+    "status": 200,
+    "finalUrl": "/admin/users",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "admin-review",
+    "url": "/admin/review",
+    "status": 200,
+    "finalUrl": "/admin/review",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "admin-settings",
+    "url": "/admin/settings",
+    "status": 200,
+    "finalUrl": "/admin/settings",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  },
+  {
+    "name": "countdown-prelaunch",
+    "url": "/countdown",
+    "status": 200,
+    "finalUrl": "/countdown",
+    "at1280": {
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "offenders": []
+    },
+    "at1024": {
+      "scrollWidth": 1260,
+      "scrollsSideways": true,
+      "maxScrollX": 236
+    }
+  }
+]

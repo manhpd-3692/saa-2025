@@ -1,0 +1,18 @@
+{ "score": 9.5, "criticalCount": 0, "decision": "SEALED",
+  "acceptanceCovered": [
+    "Login: PASS checklist spec e2e/checklist/login.spec.ts (evidence/checklist/login/); real Google OAuth manual",
+    "Homepage SAA: PASS checklist spec (evidence/checklist/homepage-saa/)",
+    "He thong giai: PASS checklist spec (evidence/checklist/he-thong-giai/)",
+    "Countdown Prelaunch: PASS checklist spec (evidence/checklist/countdown-prelaunch/)",
+    "Da ngon ngu: PASS checklist spec (evidence/checklist/da-ngon-ngu/)",
+    "Sun Kudos: PASS checklist spec (evidence/checklist/sun-kudos/)",
+    "Viet Kudos: PASS checklist spec (evidence/checklist/viet-kudos/)",
+    "Like Kudos: PASS checklist spec (evidence/checklist/like-kudos/)"
+  ],
+  "regressionChecked": ["gofmt", "go vet", "go test", "go test -tags integration", "tsc", "eslint", "vitest 446", "playwright e2e full suite 202", "next build", "visual 1280 pass 16 pages", "EXPLAIN demo and scaled"],
+  "contractStatus": "OK", "refuted": [], "unproven": [], "reachableRegressions": [],
+  "findings": [
+    { "severity": "Warning", "category": "Performance", "location": "src/features/kudo-compose/kudo-compose-host.tsx:1", "summary": "W1 compose chunk prefetched on every page (fixed: prefetch on intent, 146.4 KiB gzip)", "disposition": "Accept" },
+    { "severity": "Warning", "category": "Reliability", "location": "src/features/kudo-compose/compose-window-opener.ts:1", "summary": "W2 silent chunk-load failure and lost editKudo; W3 focus target replaced (fixed with alert + Retry, first opener kept); recheck warning requested ref reset (fixed)", "disposition": "Accept" },
+    { "severity": "Suggestion", "category": "Performance", "location": "backend/db/queries/kudo_read.sql:1", "summary": "Highlight full heart aggregate ~230-350 ms at 63k kudos; cache or stored total if volume grows", "disposition": "Defer" }
+  ] }

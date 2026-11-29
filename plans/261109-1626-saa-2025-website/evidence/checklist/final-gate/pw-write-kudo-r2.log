@@ -1,0 +1,31 @@
+﻿
+Running 18 tests using 1 worker
+
+node.exe : (node:11016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:11016) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\write-kudo-window-loading.spec.ts:44:1 › the window's chunk is fetched only after the FAB is pointed at (W1) (3.0s)
+  ok  2 [chromium] › e2e\write-kudo-window-loading.spec.ts:48:1 › a failed load shows an error with Retry; Retry opens the window and focus returns to the FAB (W2, W3) (3.9s)
+  ok  3 [chromium] › e2e\write-kudo-window-loading.spec.ts:66:1 › ?editKudo= stays in the address while the window cannot load; Retry opens it and drops the parameter (W2) (4.8s)
+  ok  4 [chromium] › e2e\write-kudo.spec.ts:73:1 › the FAB opens the window and the language switch is disabled until it closes (FR-101, F001 SC-007) (823ms)
+  ok  5 [chromium] › e2e\write-kudo.spec.ts:87:1 › focus stays inside the window and returns to the FAB when it closes (WAI-ARIA dialog) (1.4s)
+  ok  6 [chromium] › e2e\write-kudo.spec.ts:102:1 › Escape closes the window exactly like Hủy and deletes its unsaved upload (FR-405, D012) (1.0s)
+  ok  7 [chromium] › e2e\write-kudo.spec.ts:113:1 › recipient dropdown lists Sunners with their unit and never the sender (FR-201, BR-001) (1.6s)
+  ok  8 [chromium] › e2e\write-kudo.spec.ts:125:1 › hashtag dropdown picks shared tags, adds new ones and stops at five (FR-205, BR-002, DEC-002) (1.5s)
+  ok  9 [chromium] › e2e\write-kudo.spec.ts:145:1 › the add-link box inserts an http(s) link and refuses anything else (FR-209) (1.2s)
+  ok 10 [chromium] › e2e\write-kudo.spec.ts:162:1 › typing @ suggests Sunners and inserts a mention counted as its @Name (FR-204, FR-203) (1.4s)
+  ok 11 [chromium] › e2e\write-kudo.spec.ts:173:1 › Gửi with missing fields shows the error state and sends nothing; fixing them sends (FR-208, US007) (1.7s)
+  ok 12 [chromium] › e2e\write-kudo.spec.ts:189:1 › 1,001 visible characters are blocked; 1,000 are allowed (FR-203, BR-004) (2.3s)
+  ok 13 [chromium] › e2e\write-kudo.spec.ts:206:1 › a named kudo with images is saved and its recipient notified with the sender (FR-401, FR-206, SC-001) (2.9s)
+  ok 14 [chromium] › e2e\write-kudo.spec.ts:217:1 › an anonymous kudo keeps the sender out of the recipient's notification (FR-207, FR-404, BR-005) (2.8s)
+  ok 15 [chromium] › e2e\write-kudo.spec.ts:227:1 › a sixth image is refused; removed and cancelled unsaved uploads are deleted (FR-206, FR-405, BR-003) (1.7s)
+  ok 16 [chromium] › e2e\write-kudo.spec.ts:253:1 › two clicks on Gửi in the same instant send one kudo (edge case: double submit) (2.9s)
+  ok 17 [chromium] › e2e\write-kudo.spec.ts:272:1 › a failed send keeps everything typed, and a retry succeeds (FR-402) (2.0s)
+  ok 18 [chromium] › e2e\write-kudo.spec.ts:289:1 › the author edits their own kudo with the recipient locked (FR-102, FR-403, BR-006, D004) (4.4s)
+
+  18 passed (42.5s)

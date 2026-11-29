@@ -1,0 +1,45 @@
+gofmt -l: [] exit=0
+go vet exit=0
+go vet -tags integration exit=0
+ok  	github.com/manhpd-3692/saa-2025/backend/cmd/api	0.035s
+?   	github.com/manhpd-3692/saa-2025/backend/cmd/purge-uploads	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/cmd/seed	0.018s
+?   	github.com/manhpd-3692/saa-2025/backend/db/seeds	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/admin	0.031s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/auth	0.109s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/campaign	0.016s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/config	0.016s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/db	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/dbx	0.023s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/events	0.021s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/gamification	0.022s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/httpx	0.025s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/kudo	0.029s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/moderation	0.019s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/notification	0.009s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/profile	[no test files]
+?   	github.com/manhpd-3692/saa-2025/backend/internal/testkit	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/upload	0.063s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/user	[no test files]
+go test exit=0
+ok  	github.com/manhpd-3692/saa-2025/backend/cmd/api	4.101s
+?   	github.com/manhpd-3692/saa-2025/backend/cmd/purge-uploads	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/cmd/seed	0.026s
+?   	github.com/manhpd-3692/saa-2025/backend/db/seeds	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/admin	1.324s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/auth	2.071s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/campaign	0.515s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/config	0.017s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/db	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/dbx	0.707s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/events	0.016s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/gamification	4.516s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/httpx	0.022s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/kudo	5.823s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/moderation	4.354s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/notification	3.355s
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/profile	0.749s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/testkit	[no test files]
+ok  	github.com/manhpd-3692/saa-2025/backend/internal/upload	0.920s
+?   	github.com/manhpd-3692/saa-2025/backend/internal/user	[no test files]
+go test -tags integration exit=0
