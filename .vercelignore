@@ -1,0 +1,16 @@
+# Files never uploaded by `vercel deploy` (secrets, Go API, local tooling, evidence).
+# Anchor with a leading slash: an unanchored `supabase/` would also drop src/lib/supabase.
+.env*
+!.env.example
+/.mcp.json
+/backend/
+/supabase/
+/logs/
+/plans/
+/playwright/
+/test-results/
+/playwright-report/
+/e2e/
+# Unit tests are not part of the production build; some read fixtures under /backend.
+*.test.ts
+*.test.tsx
